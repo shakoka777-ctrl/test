@@ -1,0 +1,3544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Математическая рулетка + Экспресс-тест (8 класс)</title>
+  <style>
+    :root {
+      --bg-deep: #071330;
+      --panel-bg: rgba(12, 27, 68, 0.88);
+      --card-bg: rgba(22, 46, 108, 0.92);
+      --card-hover: rgba(33, 66, 148, 0.98);
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+      --cyan: #00e5ff;
+      --emerald: #10b981;
+      --indigo: #6366f1;
+      --purple: #a855f7;
+      --gold: #ffd12e;
+      --danger: #f43f5e;
+      --border-light: rgba(255, 255, 255, 0.22);
+      --shadow-xl: 0 24px 48px -12px rgba(2, 8, 26, 0.78);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(0, 229, 255, 0.36) 0%, transparent 44%),
+        radial-gradient(circle at 88% 16%, rgba(168, 85, 247, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 84% 84%, rgba(16, 185, 129, 0.36) 0%, transparent 48%),
+        radial-gradient(circle at 18% 86%, rgba(99, 102, 241, 0.36) 0%, transparent 46%),
+        linear-gradient(135deg, #07194b 0%, #0f2b7a 36%, #094c6e 70%, #191a63 100%);
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.09) 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg width='420' height='420' viewBox='0 0 420 420' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2300e5ff' stroke-opacity='0.26' stroke-width='1.7'%3E%3Cpath d='M20 125 L180 125 M100 25 L100 185' stroke='%23ffd12e' stroke-opacity='0.34' stroke-width='1.5'/%3E%3Cpath d='M38 35 Q100 265 162 35' stroke='%2300e5ff' stroke-opacity='0.48' stroke-width='2.6'/%3E%3Ccircle cx='66' cy='125' r='4.2' fill='%23ffd12e' fill-opacity='0.65' stroke='none'/%3E%3Ccircle cx='134' cy='125' r='4.2' fill='%23ffd12e' fill-opacity='0.65' stroke='none'/%3E%3Ccircle cx='100' cy='150' r='4' fill='%2334d399' fill-opacity='0.75' stroke='none'/%3E%3Cpath d='M235 280 L385 280 M310 190 L310 315' stroke='%23a855f7' stroke-opacity='0.32' stroke-width='1.4'/%3E%3Cpath d='M255 305 Q310 140 365 305' stroke='%23c084fc' stroke-opacity='0.42' stroke-width='2.3'/%3E%3Ccircle cx='274' cy='280' r='3.8' fill='%2300e5ff' fill-opacity='0.6' stroke='none'/%3E%3Ccircle cx='346' cy='280' r='3.8' fill='%2300e5ff' fill-opacity='0.6' stroke='none'/%3E%3Cpolygon points='28,355 128,355 128,275' stroke='%2334d399' stroke-opacity='0.32' stroke-width='1.8'/%3E%3Ccircle cx='330' cy='85' r='38' stroke='%2334d399' stroke-opacity='0.28' stroke-width='1.8'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.26' font-family='Georgia, serif' font-weight='bold'%3E%3Ctext x='18' y='24' font-size='19' fill='%23ffd12e' fill-opacity='0.36'%3Eax² + bx + c = 0%3C/text%3E%3Ctext x='195' y='34' font-size='19' fill='%2300e5ff' fill-opacity='0.36'%3ED = b² - 4ac &gt; 0%3C/text%3E%3Ctext x='185' y='152' font-size='18' fill='%23ffffff' fill-opacity='0.32'%3Ex₁,₂ = (-b ± √D) / 2a%3C/text%3E%3Ctext x='18' y='215' font-size='17' fill='%2334d399' fill-opacity='0.34'%3Ex₁ + x₂ = -b/a%3C/text%3E%3Ctext x='18' y='240' font-size='17' fill='%2334d399' fill-opacity='0.34'%3Ex₁ · x₂ = c/a%3C/text%3E%3Ctext x='145' y='345' font-size='18' fill='%23ffd12e' fill-opacity='0.32'%3Ey = a(x - x₀)² + y₀%3C/text%3E%3Ctext x='165' y='392' font-size='19' fill='%23c084fc' fill-opacity='0.32'%3EТеорема Виета   D = 0 ⇒ 1 корень%3C/text%3E%3C/g%3E%3C/svg%3E");
+      background-size: 46px 46px, 46px 46px, 420px 420px;
+      animation: mathGridDrift 55s linear infinite;
+    }
+
+    @keyframes mathGridDrift {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 46px 46px, 46px 46px, 420px 420px; }
+    }
+
+    header.main-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(90deg, rgba(8, 20, 56, 0.95), rgba(16, 38, 94, 0.95));
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(0, 229, 255, 0.38);
+      box-shadow: 0 10px 30px rgba(2, 8, 28, 0.6);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #ff8c00); color: #071330;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; box-shadow: 0 6px 20px rgba(255, 209, 46, 0.45); flex-shrink: 0;
+    }
+    .brand-title h1 { font-size: clamp(1rem, 1.7vw, 1.3rem); font-weight: 900; line-height: 1.15; color: #ffffff; }
+    .brand-title span { display: block; font-size: 0.78rem; color: #7dd3fc; font-weight: 600; }
+    .quadratic-ribbon-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .q-tag {
+      font-family: Georgia, serif; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      background: rgba(0, 229, 255, 0.14); border: 1px solid rgba(0, 229, 255, 0.34); color: #bae6fd;
+    }
+    .q-tag.gold { background: rgba(255, 209, 46, 0.16); border-color: rgba(255, 209, 46, 0.45); color: #fde68a; }
+
+    .teacher-badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px 6px 7px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 209, 46, 0.22), rgba(0, 229, 255, 0.18));
+      border: 2px solid rgba(255, 209, 46, 0.75); box-shadow: 0 4px 18px rgba(255, 209, 46, 0.26);
+    }
+    .teacher-avatar-wrap {
+      position: relative; width: 44px; height: 44px; border-radius: 13px; overflow: hidden;
+      border: 2px solid var(--gold); cursor: pointer; flex-shrink: 0; background: #0b1c48;
+    }
+    .teacher-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .teacher-avatar-hint {
+      position: absolute; inset: 0; background: rgba(7, 19, 48, 0.74); color: #ffffff;
+      font-size: 0.64rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.16s ease;
+    }
+    .teacher-avatar-wrap:hover .teacher-avatar-hint { opacity: 1; }
+    .teacher-info-col { display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+    .teacher-role-line { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #7dd3fc; }
+    .teacher-badge-text { font-size: clamp(0.86rem, 1.25vw, 1rem); font-weight: 900; color: #ffffff; line-height: 1.15; }
+    .teacher-badge-text strong { color: var(--gold); }
+    .btn-teacher-photo {
+      padding: 5px 8px; font-size: 0.76rem; border-radius: 10px;
+      background: rgba(7, 19, 48, 0.65); border: 1px solid rgba(255, 209, 46, 0.5);
+      color: #fde68a; cursor: pointer; font-weight: 700;
+    }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .class-controls {
+      display: inline-flex; align-items: center; gap: 4px; background: rgba(7, 19, 48, 0.75);
+      padding: 4px 7px; border-radius: var(--radius-md); border: 1px solid var(--border-light);
+    }
+    select.class-select {
+      background: transparent; color: #ffffff; border: none; font-family: inherit;
+      font-size: 0.9rem; font-weight: 700; padding: 5px 6px; cursor: pointer; outline: none;
+    }
+    select.class-select option { background: #0d2154; color: #ffffff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: var(--radius-md); border: 1px solid var(--border-light);
+      background: rgba(26, 52, 118, 0.85); color: #ffffff; font-family: inherit;
+      font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.18s ease; user-select: none;
+    }
+    .btn:hover:not(:disabled) { background: rgba(39, 75, 165, 0.98); transform: translateY(-1px); border-color: rgba(0, 229, 255, 0.55); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-icon { padding: 7px 10px; font-size: 0.94rem; }
+    .btn-tab.active {
+      background: linear-gradient(135deg, #0284c7, #00c6ff); color: #04102b;
+      border-color: #7dd3fc; box-shadow: 0 4px 16px rgba(0, 229, 255, 0.38);
+    }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #ffffff; border-color: #6ee7b7; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35); }
+    .btn-danger { background: rgba(244, 63, 94, 0.22); border-color: rgba(244, 63, 94, 0.55); color: #fecdd3; }
+
+    .grade-chip {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 26px;
+      padding: 0 8px; border-radius: 8px; font-size: 0.84rem; font-weight: 900;
+      border: 1px solid rgba(255, 255, 255, 0.25); cursor: pointer;
+    }
+    .grade-val-5 { background: rgba(16, 185, 129, 0.28); border-color: #34d399; color: #6ee7b7; }
+    .grade-val-4 { background: rgba(0, 229, 255, 0.24); border-color: #38bdf8; color: #bae6fd; }
+    .grade-val-3 { background: rgba(255, 209, 46, 0.24); border-color: #fbbf24; color: #fde68a; }
+    .grade-val-2 { background: rgba(244, 63, 94, 0.28); border-color: #fb7185; color: #fecdd3; }
+    .grade-val-plus { background: rgba(168, 85, 247, 0.28); border-color: #c084fc; color: #e9d5ff; }
+
+    .quick-grade-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+    .btn-grade-award {
+      min-width: 36px; height: 32px; padding: 0 8px; border-radius: 9px;
+      font-family: inherit; font-size: 0.88rem; font-weight: 900; cursor: pointer; border: 1.5px solid transparent;
+    }
+    .btn-grade-5 { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border-color: #6ee7b7; }
+    .btn-grade-4 { background: linear-gradient(135deg, #0284c7, #00c6ff); color: #04102b; border-color: #7dd3fc; }
+    .btn-grade-3 { background: linear-gradient(135deg, #d97706, #ffd12e); color: #071330; border-color: #fde68a; }
+    .btn-grade-2 { background: linear-gradient(135deg, #be123c, #f43f5e); color: #fff; border-color: #fda4af; }
+    .btn-grade-plus { background: linear-gradient(135deg, #6d28d9, #a855f7); color: #fff; border-color: #d8b4fe; font-size: 0.78rem; }
+
+    .mini-grade-strip { display: inline-flex; align-items: center; gap: 4px; }
+    .mini-g-btn {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25);
+      font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mini-g-btn.g5 { background: rgba(16, 185, 129, 0.35); color: #a7f3d0; border-color: #34d399; }
+    .mini-g-btn.g4 { background: rgba(0, 229, 255, 0.3); color: #bae6fd; border-color: #38bdf8; }
+    .mini-g-btn.g3 { background: rgba(255, 209, 46, 0.3); color: #fde68a; border-color: #fbbf24; }
+    .mini-g-btn.g2 { background: rgba(244, 63, 94, 0.35); color: #fecdd3; border-color: #fb7185; }
+
+    .timer-widget {
+      background: linear-gradient(135deg, rgba(11, 27, 72, 0.94), rgba(19, 44, 108, 0.94));
+      backdrop-filter: blur(14px); border: 2px solid rgba(0, 229, 255, 0.4);
+      border-radius: var(--radius-lg); padding: 14px 20px;
+      box-shadow: 0 12px 30px rgba(2, 8, 28, 0.55); display: flex; flex-direction: column; gap: 12px;
+    }
+    .timer-widget.timer-warn { border-color: var(--gold); }
+    .timer-widget.timer-danger { border-color: var(--danger); }
+    .timer-header-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .timer-title-group { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.02rem; }
+    .timer-mini-readout {
+      font-variant-numeric: tabular-nums; background: rgba(7, 19, 48, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.45); color: var(--cyan);
+      padding: 4px 12px; border-radius: 999px; font-size: 1rem; font-weight: 900;
+    }
+    .timer-body {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 18px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .timer-widget.collapsed .timer-body { display: none; }
+    .timer-dial-wrap { display: flex; align-items: center; gap: 16px; }
+    .timer-ring-box { position: relative; width: 86px; height: 86px; flex-shrink: 0; }
+    .timer-ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .timer-ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 8; }
+    .timer-ring-progress { fill: none; stroke: #10b981; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.25s linear, stroke 0.25s ease; }
+    .timer-ring-icon {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-size: 1.15rem; font-weight: 900; color: #e0f2fe;
+    }
+    .timer-big-digits { font-variant-numeric: tabular-nums; font-size: clamp(1.9rem, 3.5vw, 2.7rem); font-weight: 900; line-height: 1; color: #34d399; }
+    .timer-status-caption { font-size: 0.84rem; font-weight: 700; color: #cbd5e1; margin-top: 4px; }
+    .timer-controls-col { display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 280px; }
+    .timer-presets-row, .timer-actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn-preset {
+      padding: 6px 11px; font-size: 0.84rem; border-radius: 10px;
+      background: rgba(7, 19, 48, 0.78); border: 1px solid rgba(0, 229, 255, 0.3);
+      color: #e0f2fe; font-weight: 800; cursor: pointer;
+    }
+    .btn-preset.active { background: rgba(0, 229, 255, 0.24); border-color: var(--cyan); color: #fff; }
+    .timer-custom-inputs {
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(7, 19, 48, 0.78);
+      padding: 4px 8px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .timer-num-input {
+      width: 44px; background: transparent; border: none; color: var(--gold);
+      font-family: inherit; font-size: 0.92rem; font-weight: 900; text-align: center; outline: none;
+    }
+
+    main.roulette-main {
+      flex: 1; width: 100%; max-width: 1420px; margin: 0 auto;
+      padding: 18px 22px 40px; position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+
+    .tab-panel { display: none; flex-direction: column; gap: 18px; }
+    .tab-panel.active { display: flex; }
+
+    .toolbar-card, .manage-toolbar, .groups-toolbar {
+      background: var(--panel-bg); backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 229, 255, 0.28); border-radius: var(--radius-lg);
+      padding: 15px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 14px;
+    }
+    .manage-toolbar, .groups-toolbar { flex-direction: column; align-items: stretch; }
+    .manage-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .add-student-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .mode-pills {
+      display: inline-flex; background: rgba(7, 19, 48, 0.78); padding: 5px;
+      border-radius: var(--radius-md); border: 1px solid var(--border-light); gap: 6px;
+    }
+    .mode-pill {
+      padding: 9px 16px; border-radius: var(--radius-sm); border: none;
+      background: transparent; color: var(--text-muted); font-family: inherit;
+      font-size: 0.92rem; font-weight: 800; cursor: pointer;
+    }
+    .mode-pill.active { background: linear-gradient(135deg, #6366f1, #a855f7); color: #ffffff; }
+
+    .round-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .toggle-check {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem;
+      font-weight: 700; cursor: pointer; background: rgba(7, 19, 48, 0.55);
+      padding: 7px 13px; border-radius: var(--radius-sm); border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .toggle-check input { width: 17px; height: 17px; accent-color: var(--cyan); cursor: pointer; }
+    .counter-badge {
+      background: rgba(0, 229, 255, 0.16); border: 1px solid rgba(0, 229, 255, 0.45);
+      color: #7dd3fc; padding: 7px 13px; border-radius: var(--radius-sm); font-size: 0.92rem; font-weight: 800;
+    }
+
+    .arena-box {
+      background: var(--panel-bg); backdrop-filter: blur(12px);
+      border: 2px solid rgba(0, 229, 255, 0.32); border-radius: var(--radius-lg);
+      padding: 24px 22px; min-height: 430px; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between; gap: 20px; box-shadow: var(--shadow-xl);
+    }
+    .rhyme-display {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.25), rgba(0, 229, 255, 0.22));
+      border: 1px solid rgba(0, 229, 255, 0.42); border-radius: 999px;
+      padding: 10px 22px; font-size: clamp(0.98rem, 1.9vw, 1.24rem);
+      font-weight: 800; color: #ffffff; text-align: center; max-width: 95%;
+    }
+    .drum-stage { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 780px; }
+    .drum-stage.active { display: flex; }
+    .drum-frame { width: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 14px; position: relative; }
+    .drum-side-card {
+      width: 160px; height: 198px; background: rgba(16, 37, 88, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; padding: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      opacity: 0.55; transform: scale(0.9);
+    }
+    .drum-side-card img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255, 255, 255, 0.25); }
+    .drum-side-card .side-name { font-size: 0.9rem; font-weight: 700; text-align: center; color: #cbd5e1; }
+    .drum-center-card {
+      width: 255px; min-height: 285px; background: linear-gradient(160deg, #1b3c8f 0%, #102561 100%);
+      border: 4px solid var(--gold); border-radius: 24px; padding: 18px 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      box-shadow: 0 0 38px rgba(255, 209, 46, 0.45); position: relative; z-index: 2;
+    }
+    .drum-pointer {
+      position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent;
+      border-top: 22px solid var(--gold);
+    }
+    .drum-center-card img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid var(--cyan); background: #0b1942; }
+    .drum-center-name { font-size: 1.28rem; font-weight: 900; text-align: center; color: #ffffff; }
+    @media (max-width: 680px) { .drum-side-card { display: none; } }
+
+    .counting-grid { display: none; width: 100%; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+    .counting-grid.active { display: grid; }
+    .grid-student-card {
+      background: var(--card-bg); border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px; padding: 12px 10px; display: flex; flex-direction: column;
+      align-items: center; gap: 6px; position: relative;
+    }
+    .grid-student-card img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(0, 229, 255, 0.45); }
+    .grid-student-card .grid-name { font-size: 0.88rem; font-weight: 800; text-align: center; }
+    .grid-student-card.already-called { opacity: 0.55; border-style: dashed; }
+    .grid-student-card .called-mark {
+      position: absolute; top: 7px; right: 7px; background: var(--emerald);
+      color: #041f15; font-size: 0.68rem; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    }
+    .grid-student-card .grid-avg-badge {
+      font-size: 0.74rem; font-weight: 800; color: var(--gold);
+      background: rgba(7, 19, 48, 0.75); padding: 2px 8px; border-radius: 999px;
+    }
+    .grid-student-card.marker-active {
+      transform: scale(1.07); border-color: var(--gold);
+      background: linear-gradient(145deg, #2753b8, #4f46e5);
+      box-shadow: 0 0 24px rgba(255, 209, 46, 0.8); z-index: 5;
+    }
+
+    .launch-block { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .btn-launch {
+      padding: 16px 38px; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 900;
+      border: none; border-radius: 999px; cursor: pointer; color: #06122e;
+      background: linear-gradient(135deg, #ffd12e 0%, #ff9f1c 50%, #00e5ff 100%);
+      box-shadow: 0 10px 30px rgba(255, 209, 46, 0.45);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .kbd-hint { font-size: 0.82rem; color: #cbd5e1; }
+    .kbd-hint kbd {
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 6px; padding: 2px 8px; font-weight: 700; color: var(--gold);
+    }
+
+    .input-field {
+      padding: 10px 14px; border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(7, 19, 48, 0.82);
+      color: #ffffff; font-family: inherit; font-size: 0.94rem; outline: none; min-width: 210px;
+    }
+    .manage-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 15px; }
+    .student-manage-card {
+      background: var(--panel-bg); border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px; padding: 15px; display: flex; flex-direction: column;
+      align-items: center; gap: 10px; position: relative;
+    }
+    .student-manage-card.is-absent { opacity: 0.52; border-color: rgba(244, 63, 94, 0.45); }
+    .student-number-tag {
+      position: absolute; top: 10px; left: 12px; font-size: 0.8rem; font-weight: 800;
+      color: #7dd3fc; background: rgba(7, 19, 48, 0.75); padding: 3px 8px; border-radius: 8px;
+    }
+    .student-avg-tag {
+      position: absolute; top: 10px; right: 12px; font-size: 0.78rem; font-weight: 900;
+      color: var(--gold); background: rgba(7, 19, 48, 0.85);
+      border: 1px solid rgba(255, 209, 46, 0.4); padding: 3px 8px; border-radius: 8px;
+    }
+    .avatar-upload-trigger {
+      position: relative; width: 90px; height: 90px; border-radius: 50%;
+      cursor: pointer; overflow: hidden; border: 3px solid var(--cyan);
+    }
+    .avatar-upload-trigger img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-upload-overlay {
+      position: absolute; inset: 0; background: rgba(7, 19, 48, 0.72); color: #fff;
+      font-size: 0.72rem; font-weight: 800; display: flex; align-items: center;
+      justify-content: center; text-align: center; opacity: 0; transition: opacity 0.18s;
+    }
+    .avatar-upload-trigger:hover .avatar-upload-overlay { opacity: 1; }
+    .student-name-editable { font-size: 1rem; font-weight: 800; text-align: center; cursor: pointer; padding: 4px 8px; width: 100%; }
+    .card-grades-box {
+      width: 100%; background: rgba(7, 19, 48, 0.62); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .card-grades-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 26px; }
+    .card-bottom-actions { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+    .btn-presence {
+      flex: 1; padding: 8px 10px; border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.22);
+      color: #a7f3d0; font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-presence.absent { border-color: rgba(244, 63, 94, 0.55); background: rgba(244, 63, 94, 0.22); color: #fecdd3; }
+
+    .group-count-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .group-stepper {
+      display: inline-flex; align-items: center; background: rgba(7, 19, 48, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.45); border-radius: var(--radius-md); padding: 4px; gap: 6px;
+    }
+    .group-stepper-val { min-width: 40px; text-align: center; font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+    .quick-group-pills { display: inline-flex; gap: 6px; }
+    .quick-g-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(22, 46, 108, 0.8); color: #fff; font-weight: 800; cursor: pointer;
+    }
+    .quick-g-btn.active { background: linear-gradient(135deg, var(--gold), #ff9f1c); color: #06122e; }
+
+    .groups-status-bar {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(0, 229, 255, 0.18));
+      border: 1px solid rgba(0, 229, 255, 0.35); border-radius: var(--radius-md);
+      padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; font-weight: 700;
+    }
+    .groups-board, .pairs-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .group-card, .pair-card {
+      background: var(--panel-bg); border: 2px solid rgba(0, 229, 255, 0.34);
+      border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .group-card-header, .pair-card-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .group-title { font-size: 1.12rem; font-weight: 900; }
+    .group-math-sub { font-family: Georgia, serif; font-size: 0.8rem; color: #7dd3fc; }
+    .group-size-pill {
+      background: rgba(255, 209, 46, 0.2); border: 1px solid rgba(255, 209, 46, 0.55);
+      color: var(--gold); font-size: 0.82rem; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+    }
+    .group-members-list { display: flex; flex-direction: column; gap: 8px; }
+    .group-member-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: rgba(16, 37, 88, 0.72); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px; padding: 7px 10px;
+    }
+    .group-member-row img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cyan); }
+    .group-member-name { flex: 1; min-width: 120px; font-size: 0.92rem; font-weight: 800; }
+    .group-move-select {
+      background: rgba(7, 19, 48, 0.85); color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px;
+      font-size: 0.76rem; font-weight: 700; padding: 4px 5px;
+    }
+    .groups-empty-state {
+      background: var(--panel-bg); border: 2px dashed rgba(0, 229, 255, 0.35);
+      border-radius: 22px; padding: 36px 20px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px; color: #cbd5e1;
+    }
+
+    .pair-title { font-size: 1.1rem; font-weight: 900; color: var(--cyan); }
+    .pair-role-badge {
+      font-family: Georgia, serif; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
+      background: rgba(255, 209, 46, 0.16); border: 1px solid rgba(255, 209, 46, 0.45); color: #fde68a;
+    }
+    .pair-partners-row { display: flex; align-items: stretch; justify-content: space-between; gap: 10px; }
+    .pair-student-slot {
+      flex: 1; background: rgba(16, 37, 88, 0.78); border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px; padding: 10px 8px; display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: 6px; cursor: pointer;
+    }
+    .pair-student-slot.swap-selected { border-color: var(--gold); background: rgba(255, 209, 46, 0.22); }
+    .pair-student-slot img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 3px solid var(--cyan); }
+    .pair-student-name { font-size: 0.9rem; font-weight: 800; }
+    .pair-link-icon { align-self: center; font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+    .pair-reserve-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(168, 85, 247, 0.22));
+      border: 2px solid rgba(255, 209, 46, 0.6); border-radius: 18px; padding: 14px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .grades-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .grade-stat-card {
+      background: var(--panel-bg); border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 18px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .grade-stat-label { font-size: 0.8rem; font-weight: 700; color: #93c5fd; text-transform: uppercase; }
+    .grade-stat-val { font-size: 1.7rem; font-weight: 900; color: var(--gold); }
+
+    .grades-table-wrap {
+      background: var(--panel-bg); backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 229, 255, 0.3); border-radius: var(--radius-lg); overflow-x: auto;
+    }
+    .grades-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    .grades-table th, .grades-table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.12); vertical-align: middle; }
+    .grades-table th { background: rgba(7, 19, 48, 0.85); font-size: 0.82rem; font-weight: 800; color: #7dd3fc; }
+    .journal-student-cell { display: flex; align-items: center; gap: 10px; }
+    .journal-student-cell img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cyan); }
+    .journal-grades-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .journal-avg-pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-weight: 900;
+      font-size: 0.9rem; background: rgba(255, 209, 46, 0.18); border: 1px solid rgba(255, 209, 46, 0.5); color: var(--gold);
+    }
+
+    /* Экспресс-тест */
+    #panelExpress .sp-subnav {
+      background: var(--panel-bg); border: 1px solid rgba(0, 229, 255, 0.32);
+      border-radius: var(--radius-lg); padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    #panelExpress .sp-subpills {
+      display: inline-flex; flex-wrap: wrap; gap: 6px; background: rgba(7, 19, 48, 0.78);
+      padding: 4px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    #panelExpress .sp-subbtn {
+      border: none; background: transparent; color: #cbd5e1;
+      padding: 7px 14px; border-radius: 9px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    }
+    #panelExpress .sp-subbtn.active { background: linear-gradient(135deg, #2563eb, #00c6ff); color: #04102b; }
+    #panelExpress .sp-view { display: none; }
+    #panelExpress .sp-view.active { display: block; }
+
+    #panelExpress .room-banner {
+      background: linear-gradient(105deg, #0f1937 0%, #172752 55%, #1d3166 100%);
+      color: #fff; border: 1px solid rgba(0, 229, 255, 0.3); border-radius: var(--radius-lg);
+      padding: 15px 20px; display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; gap: 20px; margin-bottom: 16px;
+    }
+    @media (max-width: 960px) {
+      #panelExpress .room-banner { grid-template-columns: 1fr; text-align: center; }
+      #panelExpress .banner-actions { align-items: center; }
+    }
+    #panelExpress .code-panel {
+      background: rgba(8, 14, 32, 0.55); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px; padding: 10px 16px; display: flex; align-items: center; gap: 14px;
+    }
+    #panelExpress .code-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; color: #93c5fd; text-transform: uppercase; }
+    #panelExpress .code-big { font-size: 2rem; font-weight: 900; color: #60a5fa; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.05; margin-top: 2px; }
+    #panelExpress .code-btns { display: flex; flex-direction: column; gap: 5px; }
+    #panelExpress .banner-actions { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+
+    #panelExpress .btn-blue { background: #2563eb; color: #fff; border-color: #60a5fa; }
+    #panelExpress .btn-ghost-dark { background: rgba(255, 255, 255, 0.12); color: #f1f5f9; border-color: rgba(255, 255, 255, 0.2); }
+    #panelExpress .btn-mini {
+      padding: 4px 9px; font-size: 0.74rem; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1); color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16); cursor: pointer; font-weight: 700;
+    }
+    #panelExpress .btn-green { background: #10b981; color: #fff; border-color: #6ee7b7; }
+    #panelExpress .btn-amber { background: #f59e0b; color: #071330; border-color: #fde68a; }
+    #panelExpress .btn-light { background: rgba(15, 32, 78, 0.85); color: #e2e8f0; border-color: rgba(255, 255, 255, 0.22); }
+
+    #panelExpress .qr-card {
+      background: rgba(8, 14, 32, 0.55); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; max-width: 450px;
+    }
+    #panelExpress .qr-box { background: #ffffff; padding: 7px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    #panelExpress .qr-box canvas { display: block; image-rendering: pixelated; }
+    #panelExpress .qr-info-title { font-weight: 800; font-size: 0.86rem; color: #fff; margin-bottom: 3px; }
+    #panelExpress .qr-link-text { font-size: 0.72rem; color: #93c5fd; word-break: break-all; line-height: 1.3; }
+    #panelExpress .qr-warn { font-size: 0.71rem; color: #fcd34d; margin-top: 4px; line-height: 1.3; }
+
+    #panelExpress .stage-grid { display: grid; grid-template-columns: 1.2fr 1.05fr; gap: 16px; align-items: start; }
+    @media (max-width: 1060px) { #panelExpress .stage-grid { grid-template-columns: 1fr; } }
+
+    #panelExpress .sp-card {
+      background: var(--panel-bg); backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 229, 255, 0.28); border-radius: var(--radius-lg);
+      padding: 18px 20px; color: #ffffff; box-shadow: 0 10px 24px rgba(2, 8, 28, 0.45);
+    }
+    #panelExpress .q-meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    #panelExpress .q-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    #panelExpress .pill-dark { background: #071330; color: #fff; border: 1px solid rgba(0, 229, 255, 0.35); padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+    #panelExpress .pill-soft { background: rgba(0, 229, 255, 0.15); color: #7dd3fc; border: 1px solid rgba(0, 229, 255, 0.35); padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+
+    #panelExpress .timer-group {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(7, 19, 48, 0.8); border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 3px 8px; border-radius: 10px;
+    }
+    #panelExpress .timer-tag { font-size: 0.72rem; font-weight: 800; color: #93c5fd; text-transform: uppercase; }
+    #panelExpress .timer-select { background: #0d2154; color: #fff; border: none; font-weight: 700; font-size: 0.8rem; cursor: pointer; outline: none; border-radius: 6px; padding: 2px 4px; }
+    #panelExpress .timer-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 900; font-size: 0.92rem;
+      padding: 3px 9px; border-radius: 7px; background: rgba(255, 255, 255, 0.12); color: #fff;
+    }
+    #panelExpress .timer-readout.running { background: rgba(0, 229, 255, 0.25); color: #00e5ff; }
+    #panelExpress .timer-readout.urgent { background: rgba(244, 63, 94, 0.3); color: #fda4af; }
+
+    #panelExpress .q-timer-progress { width: 100%; height: 5px; background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    #panelExpress .q-timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #00e5ff, #10b981); transition: width 0.35s linear; }
+    #panelExpress .q-timer-fill.urgent { background: #f43f5e; }
+
+    #panelExpress .q-heading { font-size: 1.45rem; font-weight: 900; line-height: 1.25; color: #ffffff; margin-bottom: 16px; }
+    #panelExpress .options-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 14px; }
+    @media (max-width: 640px) { #panelExpress .options-2x2 { grid-template-columns: 1fr; } }
+
+    #panelExpress .opt-tile {
+      border: 1.5px solid rgba(255, 255, 255, 0.18); background: rgba(16, 37, 88, 0.78);
+      border-radius: 13px; padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+      font-size: 1rem; font-weight: 700; color: #ffffff;
+    }
+    #panelExpress .opt-tile.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.22); }
+    #panelExpress .opt-tile.dimmed { opacity: 0.48; }
+
+    #panelExpress .letter-sq { width: 34px; height: 34px; border-radius: 9px; color: #fff; font-weight: 900; font-size: 0.96rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #panelExpress .sq-A { background: #ef4444; }
+    #panelExpress .sq-B { background: #2563eb; }
+    #panelExpress .sq-C { background: #f59e0b; }
+    #panelExpress .sq-D { background: #10b981; }
+
+    #panelExpress .action-strip { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+
+    #panelExpress .vote-result-box {
+      margin-top: 14px; background: rgba(7, 19, 48, 0.78); border: 1.5px solid rgba(0, 229, 255, 0.4);
+      border-radius: 14px; padding: 14px; display: none;
+    }
+    #panelExpress .vote-result-box.show { display: block; }
+    #panelExpress .bars-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; height: 130px; align-items: end; margin-top: 12px; padding-top: 16px; }
+    #panelExpress .bar-item { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
+    #panelExpress .bar-col {
+      width: 100%; max-width: 64px; border-radius: 8px 8px 3px 3px; min-height: 6px;
+      color: #fff; font-weight: 800; font-size: 0.82rem; display: flex; align-items: flex-start;
+      justify-content: center; padding-top: 4px; transition: height 0.4s ease;
+    }
+
+    #panelExpress .matrix-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    #panelExpress .matrix-title { font-weight: 800; font-size: 0.96rem; }
+    #panelExpress .online-pill { background: rgba(0, 229, 255, 0.16); color: #7dd3fc; border: 1px solid rgba(0, 229, 255, 0.4); padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    #panelExpress .legend-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 6px; font-size: 0.72rem; color: #cbd5e1; font-weight: 600;
+      padding-bottom: 9px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); margin-bottom: 9px;
+    }
+    #panelExpress .legend-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; }
+
+    #panelExpress .roster-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+      max-height: 540px; overflow-y: auto; padding-right: 2px;
+    }
+    @media (max-width: 720px) { #panelExpress .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    #panelExpress .roster-cell { background: rgba(16, 37, 88, 0.75); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 9px; padding: 6px 8px; min-width: 0; }
+    #panelExpress .roster-cell.online { border-color: #38bdf8; background: rgba(2, 132, 199, 0.25); }
+    #panelExpress .roster-cell.answered { border-color: #34d399; background: rgba(16, 185, 129, 0.22); }
+    #panelExpress .roster-cell.ok { border-color: #10b981; background: rgba(16, 185, 129, 0.34); }
+    #panelExpress .roster-cell.bad { border-color: #fb7185; background: rgba(244, 63, 94, 0.28); }
+
+    #panelExpress .rc-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; font-weight: 700; color: #cbd5e1; margin-bottom: 1px; }
+    #panelExpress .rc-name { font-size: 0.76rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    #panelExpress .phone-box { max-width: 460px; margin: 0 auto; }
+    #panelExpress .field { margin-bottom: 12px; }
+    #panelExpress .field label { display: block; font-size: 0.82rem; font-weight: 700; color: #93c5fd; margin-bottom: 5px; }
+    #panelExpress input[type="text"], #panelExpress input[type="number"], #panelExpress select, #panelExpress textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22); background: rgba(7, 19, 48, 0.85);
+      color: #ffffff; font-size: 0.94rem; font-weight: 600;
+    }
+
+    #panelExpress .fio-card {
+      border-radius: 12px; padding: 10px; text-align: center;
+      background: rgba(16, 185, 129, 0.2); border: 1.5px solid #34d399; margin-bottom: 12px;
+    }
+    #panelExpress .fio-card.empty { background: rgba(244, 63, 94, 0.18); border-color: #fb7185; }
+    #panelExpress .fio-card .val { font-size: 1.05rem; font-weight: 900; color: #6ee7b7; margin-top: 2px; }
+    #panelExpress .fio-card.empty .val { color: #fda4af; }
+
+    #panelExpress .phone-timer-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(7, 19, 48, 0.9); border: 1px solid rgba(0, 229, 255, 0.35);
+      color: #fff; border-radius: 10px; padding: 8px 12px; margin-bottom: 12px;
+      font-size: 0.84rem; font-weight: 700;
+    }
+    #panelExpress .phone-timer-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1rem; font-weight: 900; color: #38bdf8; }
+    #panelExpress .phone-timer-val.urgent { color: #fda4af; }
+
+    #panelExpress .phone-choices { display: flex; flex-direction: column; gap: 10px; }
+    #panelExpress .phone-choice-btn {
+      border: 2.5px solid transparent; border-radius: 13px; padding: 13px;
+      color: #fff; font-weight: 800; font-size: 0.98rem; text-align: left;
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+    }
+    #panelExpress .phone-choice-btn.picked { border-color: #ffd12e; box-shadow: 0 0 0 3px rgba(255, 209, 46, 0.35); }
+    #panelExpress .phone-choice-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    #panelExpress .phone-choice-badge {
+      width: 34px; height: 34px; border-radius: 9px; background: rgba(0, 0, 0, 0.25);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
+    }
+
+    #panelExpress .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 900px) { #panelExpress .two-col { grid-template-columns: 1fr; } }
+
+    #panelExpress .journal-wrap { max-width: 1080px; margin: 0 auto; }
+    #panelExpress .journal-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.78rem; table-layout: fixed; }
+    #panelExpress .journal-table th, #panelExpress .journal-table td {
+      border: 1px solid rgba(255, 255, 255, 0.16); padding: 6px 4px;
+      text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #panelExpress .journal-table th { background: rgba(7, 19, 48, 0.9); color: #7dd3fc; font-weight: 800; font-size: 0.74rem; }
+    #panelExpress .journal-table td.col-fio, #panelExpress .journal-table th.col-fio { text-align: left; padding-left: 7px; }
+
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(4, 10, 28, 0.82);
+      backdrop-filter: blur(8px); display: none; align-items: center;
+      justify-content: center; padding: 20px; z-index: 80;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .winner-card {
+      background: linear-gradient(165deg, #132c73 0%, #09173e 100%);
+      border: 3px solid var(--gold); border-radius: 28px; padding: 24px;
+      max-width: 520px; width: 100%; display: flex; flex-direction: column;
+      align-items: center; text-align: center; gap: 12px;
+    }
+    .winner-ribbon {
+      background: linear-gradient(90deg, var(--gold), #ff9f1c); color: #06122e;
+      font-weight: 900; font-size: 0.9rem; padding: 6px 18px; border-radius: 999px; text-transform: uppercase;
+    }
+    .winner-avatar { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 6px solid var(--cyan); }
+    .winner-fullname { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 900; }
+    .winner-quote {
+      background: rgba(0, 229, 255, 0.14); border: 1px solid rgba(0, 229, 255, 0.38);
+      border-radius: 14px; padding: 9px 14px; font-size: 0.92rem; font-weight: 700; color: #e0f2fe; width: 100%;
+    }
+    .winner-grading-panel {
+      width: 100%; background: rgba(7, 19, 48, 0.72);
+      border: 1px solid rgba(255, 209, 46, 0.38); border-radius: 14px;
+      padding: 9px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .winner-grading-title { font-size: 0.75rem; font-weight: 800; color: var(--gold); text-transform: uppercase; }
+    .winner-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+
+    .dialog-card {
+      background: #0f245e; border: 2px solid rgba(0, 229, 255, 0.45);
+      border-radius: 20px; padding: 24px; max-width: 420px; width: 100%;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .dialog-card h3 { font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+    .dialog-card p { font-size: 0.96rem; color: #e2e8f0; line-height: 1.4; }
+    .dialog-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+    .toast-stack {
+      position: fixed; bottom: 20px; right: 20px; z-index: 100;
+      display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+    }
+    .toast-item {
+      background: rgba(11, 28, 72, 0.96); border: 1px solid var(--cyan);
+      color: #ffffff; padding: 11px 16px; border-radius: 14px; font-size: 0.9rem; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="brand">
+      <div class="brand-logo">ax²</div>
+      <div class="brand-title">
+        <h1>Математическая рулетка + Экспресс-тест</h1>
+        <span>Алгебра • Квадратные уравнения • Единый журнал оценок</span>
+        <div class="quadratic-ribbon-tags">
+          <span class="q-tag gold">ax² + bx + c = 0</span>
+          <span class="q-tag">D = b² − 4ac</span>
+          <span class="q-tag">Виет: x₁ + x₂ = −b/a</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="teacher-badge">
+      <div class="teacher-avatar-wrap" id="teacherAvatarTrigger" title="Загрузить фото учителя">
+        <img id="teacherAvatarImg" src="" alt="Фото учителя" />
+        <div class="teacher-avatar-hint">📸 Фото</div>
+      </div>
+      <div class="teacher-info-col" id="teacherNameTrigger" title="Изменить ФИО учителя">
+        <span class="teacher-role-line">👨‍🏫 Учитель математики ✏️</span>
+        <span class="teacher-badge-text"><strong id="teacherNameText">Шакир Закиржанович Турдахунов</strong></span>
+      </div>
+      <button type="button" class="btn-teacher-photo" id="btnUploadTeacherPhoto">🖼️ Фото</button>
+      <input type="file" id="inputTeacherPhoto" accept="image/*" hidden />
+    </div>
+
+    <div class="header-actions">
+      <div class="class-controls">
+        <select id="classSelector" class="class-select" aria-label="Выбор класса"></select>
+        <button type="button" class="btn btn-icon" id="btnAddClass" title="Добавить новый класс">➕</button>
+        <button type="button" class="btn btn-icon btn-danger" id="btnRemoveClass" title="Удалить текущий класс">🗑️</button>
+      </div>
+
+      <button type="button" class="btn btn-tab active" id="navTabPlay">🎯 1. К доске</button>
+      <button type="button" class="btn btn-tab" id="navTabGroups">🧩 2. Группы</button>
+      <button type="button" class="btn btn-tab" id="navTabPairs">🤝 3. Пары</button>
+      <button type="button" class="btn btn-tab" id="navTabManage">👥 4. Ученики (<span id="badgeClassCount">28</span>)</button>
+      <button type="button" class="btn btn-tab" id="navTabGrades">📊 5. Журнал оценок</button>
+      <button type="button" class="btn btn-tab" id="navTabExpress">⚡ 6. Экспресс-тест</button>
+    </div>
+  </header>
+
+  <main class="roulette-main">
+    <section class="timer-widget" id="timerWidget">
+      <div class="timer-header-bar">
+        <div class="timer-title-group">
+          <span>⏱️ Таймер на решение примера</span>
+          <span class="timer-mini-readout" id="timerMiniReadout">02:00</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <button type="button" class="btn btn-emerald" id="btnTimerQuickStart" style="padding: 6px 12px; font-size: 0.84rem;">▶ Старт</button>
+          <button type="button" class="btn" id="btnTimerToggleCollapse" style="padding: 6px 12px; font-size: 0.84rem;">🔼 Свернуть</button>
+        </div>
+      </div>
+
+      <div class="timer-body" id="timerBody">
+        <div class="timer-dial-wrap">
+          <div class="timer-ring-box">
+            <svg class="timer-ring-svg" viewBox="0 0 100 100">
+              <circle class="timer-ring-bg" cx="50" cy="50" r="42"></circle>
+              <circle class="timer-ring-progress" id="timerRingProgress" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="timer-ring-icon" id="timerRingIcon">x²</div>
+          </div>
+          <div class="timer-digits-col">
+            <div class="timer-big-digits" id="timerBigDigits">02:00</div>
+            <div class="timer-status-caption" id="timerStatusCaption">Готов к запуску • D = b² − 4ac</div>
+          </div>
+        </div>
+
+        <div class="timer-controls-col">
+          <div class="timer-presets-row" id="timerPresetsRow">
+            <button type="button" class="btn-preset" data-seconds="30">30 сек</button>
+            <button type="button" class="btn-preset" data-seconds="60">1 мин</button>
+            <button type="button" class="btn-preset active" data-seconds="120">2 мин</button>
+            <button type="button" class="btn-preset" data-seconds="180">3 мин</button>
+            <button type="button" class="btn-preset" data-seconds="300">5 мин</button>
+            <button type="button" class="btn-preset" data-seconds="600">10 мин</button>
+            <div class="timer-custom-inputs">
+              <input type="number" id="inputTimerMin" class="timer-num-input" min="0" max="99" value="2" />
+              <span style="font-weight: 900; color: #7dd3fc;">мин</span>
+              <input type="number" id="inputTimerSec" class="timer-num-input" min="0" max="59" value="0" />
+              <span style="font-weight: 900; color: #7dd3fc;">сек</span>
+              <button type="button" class="btn" id="btnApplyCustomTimer" style="padding: 4px 9px; font-size: 0.8rem;">ОК</button>
+            </div>
+          </div>
+
+          <div class="timer-actions-row">
+            <button type="button" class="btn btn-emerald" id="btnTimerStart">▶ Старт</button>
+            <button type="button" class="btn" id="btnTimerPause" disabled>⏸ Пауза</button>
+            <button type="button" class="btn" id="btnTimerAdd30">+30 сек</button>
+            <button type="button" class="btn btn-danger" id="btnTimerReset">↺ Сброс</button>
+            <label class="toggle-check" style="padding: 6px 11px; font-size: 0.84rem;">
+              <input type="checkbox" id="chkTimerSound" checked />
+              <span>🔔 Сигнал таймера</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 1: К ДОСКЕ -->
+    <section id="panelPlay" class="tab-panel active">
+      <div class="toolbar-card">
+        <div class="mode-pills">
+          <button type="button" class="mode-pill active" id="btnModeDrum">🎰 Барабан удачи</button>
+          <button type="button" class="mode-pill" id="btnModeCount">🔢 Считалка-перебор</button>
+        </div>
+        <div class="round-controls">
+          <label class="toggle-check"><input type="checkbox" id="chkNoRepeat" checked /><span>Без повторов в раунде</span></label>
+          <label class="toggle-check"><input type="checkbox" id="chkSound" checked /><span>🔊 Звук</span></label>
+          <span class="counter-badge" id="roundStatusBadge">Готовы к доске: 28 из 28</span>
+          <button type="button" class="btn" id="btnResetRound">🔄 Сбросить раунд</button>
+        </div>
+      </div>
+
+      <div class="arena-box">
+        <div class="rhyme-display" id="rhymeText">📐 Нажмите «КРУТИТЬ / ВЫБРАТЬ К ДОСКЕ», чтобы начать розыгрыш!</div>
+
+        <div class="drum-stage active" id="drumStage">
+          <div class="drum-frame">
+            <div class="drum-side-card" id="drumPrevCard">
+              <img id="drumPrevImg" src="" alt="" />
+              <div class="side-name" id="drumPrevName">---</div>
+            </div>
+            <div class="drum-center-card" id="drumCenterCard">
+              <div class="drum-pointer"></div>
+              <img id="drumCenterImg" src="" alt="" />
+              <div class="drum-center-name" id="drumCenterName">Кто пойдёт?</div>
+            </div>
+            <div class="drum-side-card" id="drumNextCard">
+              <img id="drumNextImg" src="" alt="" />
+              <div class="side-name" id="drumNextName">---</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="counting-grid" id="countingGrid"></div>
+
+        <div class="launch-block">
+          <button type="button" class="btn-launch" id="btnLaunchSpin">
+            <span>🎲</span>
+            <span id="btnLaunchLabel">КРУТИТЬ / ВЫБРАТЬ К ДОСКЕ</span>
+          </button>
+          <div class="kbd-hint">Также можно нажать клавишу <kbd>Пробел</kbd></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ГРУППЫ -->
+    <section id="panelGroups" class="tab-panel">
+      <div class="groups-toolbar">
+        <div class="group-count-picker">
+          <span style="font-weight: 800;">📊 Количество групп:</span>
+          <div class="group-stepper">
+            <button type="button" class="btn btn-icon" id="btnGroupMinus">➖</button>
+            <span class="group-stepper-val" id="groupCountValue">4</span>
+            <button type="button" class="btn btn-icon" id="btnGroupPlus">➕</button>
+          </div>
+          <div class="quick-group-pills" id="quickGroupPills">
+            <button type="button" class="quick-g-btn" data-gcount="2">2</button>
+            <button type="button" class="quick-g-btn" data-gcount="3">3</button>
+            <button type="button" class="quick-g-btn active" data-gcount="4">4</button>
+            <button type="button" class="quick-g-btn" data-gcount="5">5</button>
+            <button type="button" class="quick-g-btn" data-gcount="6">6</button>
+            <button type="button" class="quick-g-btn" data-gcount="8">8</button>
+          </div>
+        </div>
+        <div class="round-controls">
+          <label class="toggle-check"><input type="checkbox" id="chkGroupsOnlyPresent" checked /><span>Только присутствующие («На уроке»)</span></label>
+          <button type="button" class="btn-launch" id="btnSplitGroups" style="padding: 11px 24px; font-size: 1rem;">
+            <span>🎲</span><span id="btnSplitGroupsLabel">РАЗДЕЛИТЬ НА ГРУППЫ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="groups-status-bar">
+        <span id="groupsSummaryText">📐 Выберите количество групп и нажмите «Разделить на группы»</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn" id="btnReshuffleGroups" disabled>🔄 Перемешать заново</button>
+          <button type="button" class="btn btn-emerald" id="btnCopyGroups" disabled>📋 Скопировать список групп</button>
+        </div>
+      </div>
+      <div id="groupsBoardContainer"></div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ПАРЫ -->
+    <section id="panelPairs" class="tab-panel">
+      <div class="groups-toolbar">
+        <div class="group-count-picker">
+          <span style="font-weight: 800;">🤝 При нечётном числе учеников:</span>
+          <div class="mode-pills" id="oddPairModePills">
+            <button type="button" class="mode-pill active" data-oddmode="trio">Добавить 3-м в пару (трио)</button>
+            <button type="button" class="mode-pill" data-oddmode="reserve">К доске / в резерв</button>
+          </div>
+        </div>
+        <div class="round-controls">
+          <label class="toggle-check"><input type="checkbox" id="chkPairsOnlyPresent" checked /><span>Только «На уроке»</span></label>
+          <button type="button" class="btn-launch" id="btnSplitPairs" style="padding: 11px 24px; font-size: 1rem;">
+            <span>🤝</span><span id="btnSplitPairsLabel">РАЗБИТЬ НА ПАРЫ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="groups-status-bar">
+        <span id="pairsSummaryText">📐 Нажмите «Разбить на пары», чтобы сформировать рабочие пары учеников</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn" id="btnReshufflePairs" disabled>🔄 Перемешать пары</button>
+          <button type="button" class="btn btn-emerald" id="btnCopyPairs" disabled>📋 Скопировать пары</button>
+        </div>
+      </div>
+      <div id="pairsBoardContainer"></div>
+    </section>
+
+    <!-- ВКЛАДКА 4: УЧЕНИКИ -->
+    <section id="panelManage" class="tab-panel">
+      <div class="manage-toolbar">
+        <div class="manage-row">
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <input type="file" id="inputBulkPhotos" accept="image/*" multiple hidden />
+            <button type="button" class="btn btn-emerald" id="btnBulkPhotos">📸 Загрузить сразу много фото</button>
+            <form class="add-student-form" id="formAddSingle">
+              <input type="text" id="inputNewName" class="input-field" placeholder="Фамилия Имя ученика..." required />
+              <input type="file" id="inputNewPhoto" accept="image/*" hidden />
+              <button type="button" class="btn" id="btnPickNewPhoto">🖼️ Выбрать фото</button>
+              <button type="submit" class="btn btn-tab active">➕ Добавить ученика</button>
+            </form>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn" id="btnExportClass">💾 Экспорт класса (JSON)</button>
+            <input type="file" id="inputImportClass" accept=".json,application/json" hidden />
+            <button type="button" class="btn" id="btnImportClass">📂 Импорт класса (JSON)</button>
+            <button type="button" class="btn btn-danger" id="btnRestoreDefault8V">🔄 Восстановить список 8 «В»</button>
+          </div>
+        </div>
+      </div>
+      <input type="file" id="inputSingleReplacePhoto" accept="image/*" hidden />
+      <div class="manage-cards-grid" id="manageCardsGrid"></div>
+    </section>
+
+    <!-- ВКЛАДКА 5: ОБЩИЙ ЖУРНАЛ ОЦЕНОК -->
+    <section id="panelGrades" class="tab-panel">
+      <div class="grades-stats-grid" id="gradesStatsGrid"></div>
+      <div class="groups-status-bar">
+        <span>📊 Общий журнал оценок (ответы у доски, группы/пары и Экспресс-тест)</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-tab active" id="btnSyncExpressToJournalNow">⚡ Перенести оценки из Экспресс-теста</button>
+          <button type="button" class="btn btn-emerald" id="btnExportGradesCsv">📥 Скачать ведомость (Excel / CSV)</button>
+          <button type="button" class="btn btn-danger" id="btnClearAllGrades">🗑️ Очистить все оценки класса</button>
+        </div>
+      </div>
+      <div class="grades-table-wrap">
+        <table class="grades-table">
+          <thead>
+            <tr>
+              <th style="width: 52px;">№</th>
+              <th>Ученик</th>
+              <th>Все оценки (с источником)</th>
+              <th style="width: 130px;">Средний балл</th>
+              <th style="width: 120px;">Итог (округл.)</th>
+              <th style="width: 210px;">Поставить оценку</th>
+            </tr>
+          </thead>
+          <tbody id="gradesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 6: ВСТРОЕННЫЙ ЭКСПРЕСС-ТЕСТ -->
+    <section id="panelExpress" class="tab-panel">
+      <div class="sp-subnav">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="font-weight:900; font-size:1rem;">⚡ Экспресс-тест (8 класс)</span>
+          <span class="pill-soft"><span id="spTopDot" class="legend-dot" style="background:#10b981;"></span><span id="spTopSyncLabel">Wi-Fi синхронизация активна</span></span>
+          <span class="pill-dark">Комната: <b id="spTopRoomText">2883</b></span>
+        </div>
+
+        <div class="sp-subpills">
+          <button type="button" class="sp-subbtn active" data-sptab="panel" onclick="spSetTab('panel')">🖥️ Экран смарт-панели</button>
+          <button type="button" class="sp-subbtn" data-sptab="phone" onclick="spSetTab('phone')">📱 Телефон ученика</button>
+          <button type="button" class="sp-subbtn" data-sptab="classq" onclick="spSetTab('classq')">⚙️ Вопросы и ведомость теста</button>
+        </div>
+      </div>
+
+      <!-- Подвкладка 1: Экран смарт-панели -->
+      <div id="sp-tab-panel" class="sp-view active">
+        <div class="room-banner">
+          <div class="code-panel">
+            <div>
+              <div class="code-label">КОД КОМНАТЫ ДЛЯ УЧЕНИКОВ</div>
+              <div class="code-big" id="spBannerRoomCode">2883</div>
+            </div>
+            <div class="code-btns">
+              <button type="button" class="btn-mini" onclick="spNewRoomCode()">🔄 Новый код</button>
+              <button type="button" class="btn-mini" onclick="spCustomRoomCode()">✏️ Изменить</button>
+            </div>
+          </div>
+
+          <div class="banner-actions">
+            <button type="button" class="btn btn-blue" onclick="spSetCustomBaseUrl()">🌐 Добавить свою ссылку / IP</button>
+            <button type="button" class="btn btn-ghost-dark" onclick="spCopyStudentUrl()">📋 Копировать ссылку ученикам</button>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-box" id="spQrCanvasBox"></div>
+            <div>
+              <div class="qr-info-title">Сканируйте камерой телефона</div>
+              <div class="qr-link-text" id="spQrUrlText"></div>
+              <div class="qr-warn" id="spQrLocalWarn" style="display:none;">
+                ⚠ Файл открыт локально (<code>file://</code>). Нажмите «Добавить свою ссылку / IP» или запустите <code>start_test.py</code>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-grid">
+          <div class="sp-card">
+            <div class="q-meta-row">
+              <div class="q-pills">
+                <span class="pill-dark" id="spQIndexPill">Вопрос 1 из 10</span>
+                <span class="pill-soft" id="spAnsweredCountPill">Ответили: 0 из 28</span>
+                <div class="timer-group">
+                  <span class="timer-tag">Автопоказ:</span>
+                  <select class="timer-select" id="spTimerSelect" onchange="spResetTimer()">
+                    <option value="10">10 сек / вопрос</option>
+                    <option value="12" selected>12 сек / вопрос</option>
+                    <option value="15">15 сек / вопрос</option>
+                    <option value="20">20 сек / вопрос</option>
+                    <option value="30">30 сек / вопрос</option>
+                    <option value="45">45 сек / вопрос</option>
+                    <option value="60">60 сек / вопрос</option>
+                    <option value="0">Без таймера</option>
+                  </select>
+                  <span class="timer-readout" id="spTimerText">00:12</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="btn btn-blue" style="padding:5px 11px; font-size:0.78rem;" id="spTimerBtn" onclick="spToggleTimer()">▶ Старт автопоказа</button>
+                <button type="button" class="btn btn-amber" style="padding:5px 10px; font-size:0.78rem;" onclick="spRestartTest()">🔄 Заново</button>
+                <button type="button" class="btn btn-light" style="padding:5px 9px; font-size:0.78rem;" onclick="spResetTimer()">↺</button>
+              </div>
+            </div>
+
+            <div class="q-timer-progress">
+              <div class="q-timer-fill" id="spQTimerFill"></div>
+            </div>
+
+            <h2 class="q-heading" id="spQuestionTitle">1. Какое из данных уравнений является квадратным?</h2>
+            <div class="options-2x2" id="spOptionsGrid"></div>
+
+            <div class="action-strip">
+              <button type="button" class="btn btn-light" onclick="spPrevQ()">⬅ Назад</button>
+              <button type="button" class="btn btn-blue" onclick="spNextQ()">Следующий вопрос ➡</button>
+              <button type="button" class="btn btn-green" onclick="spRevealVote()">📊 Показать итог</button>
+              <button type="button" class="btn btn-amber" onclick="spReopenVote()">🔓 Открыть заново</button>
+              <button type="button" class="btn btn-light" onclick="spSimAnswers()">🎲 Симуляция</button>
+              <button type="button" class="btn btn-emerald" onclick="syncExpressGradesToJournal(true)">⭐ Занести оценки в журнал</button>
+            </div>
+
+            <div class="vote-result-box" id="spVoteResultBox">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <b style="font-size:0.96rem;">Результат голосования</b>
+                <span id="spVoteSummaryText" style="font-weight:800; color:#34d399; font-size:0.86rem;"></span>
+              </div>
+              <div class="bars-row" id="spBarsRow"></div>
+              <div id="spVotersListBox" style="margin-top:10px; font-size:0.8rem; color:#cbd5e1; line-height:1.45;"></div>
+            </div>
+          </div>
+
+          <div class="sp-card" style="padding: 15px 16px;">
+            <div class="matrix-top">
+              <div class="matrix-title"><span>👥 Живая матрица класса</span></div>
+              <span class="online-pill">В сети: <b id="spOnlineCountVal">0</b></span>
+            </div>
+
+            <div class="legend-row">
+              <div>
+                <span><i class="legend-dot" style="background:#94a3b8;"></i>Не в сети</span> &nbsp;
+                <span><i class="legend-dot" style="background:#38bdf8;"></i>В сети</span> &nbsp;
+                <span><i class="legend-dot" style="background:#10b981;"></i>Ответил</span> &nbsp;
+                <span><i class="legend-dot" style="background:#fb7185;"></i>Неверно/пропуск</span>
+              </div>
+              <label style="cursor:pointer; display:flex; align-items:center; gap:4px;">
+                <input type="checkbox" id="spShowLettersNow" onchange="spRenderMatrix()" /> Буква сразу
+              </label>
+            </div>
+
+            <div class="roster-grid" id="spRosterGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Подвкладка 2: Телефон ученика -->
+      <div id="sp-tab-phone" class="sp-view">
+        <div class="phone-box">
+          <div class="sp-card">
+            <h2 style="font-size:1.2rem; font-weight:900; margin-bottom:12px; text-align:center;">📱 Пульт ученика</h2>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+              <div class="field">
+                <label>Код комнаты</label>
+                <input type="text" id="spPhoneRoom" maxlength="6" oninput="spOnPhoneChange()" />
+              </div>
+              <div class="field">
+                <label>Твой № по списку</label>
+                <input type="number" id="spPhoneNum" min="1" max="99" placeholder="1–28" oninput="spOnPhoneChange()" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Или выбери себя по списку:</label>
+              <select id="spPhoneSelect" onchange="spOnPhoneSelect()"></select>
+            </div>
+
+            <div class="fio-card empty" id="spFioBanner">
+              <div style="font-size:0.74rem; font-weight:700; color:#cbd5e1;">Определённый ученик</div>
+              <div class="val" id="spFioText">Введите номер (1–28)</div>
+            </div>
+
+            <div class="phone-timer-bar">
+              <span id="spPhoneQLabel">Вопрос 1 из 10</span>
+              <span>Осталось: <span class="phone-timer-val" id="spPhoneTimerVal">00:12</span></span>
+            </div>
+
+            <div style="background:rgba(7, 19, 48, 0.72); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:12px; margin-bottom:14px;">
+              <div style="font-size:1.02rem; font-weight:800; line-height:1.35;" id="spPhoneQTitle"></div>
+            </div>
+
+            <div class="phone-choices" id="spPhoneChoices"></div>
+            <div id="spPhoneStatusMsg" style="margin-top:12px; text-align:center; font-weight:800; font-size:0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Подвкладка 3: Вопросы и ведомость теста -->
+      <div id="sp-tab-classq" class="sp-view">
+        <div class="two-col">
+          <div class="sp-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="font-size:1rem; font-weight:800;">📋 Синхронизация с классом рулетки</h3>
+              <button type="button" class="btn btn-light" style="padding:5px 10px; font-size:0.78rem;" onclick="spSyncStudentsFromRoulette(true)">🔄 Обновить из класса</button>
+            </div>
+            <p style="font-size:0.82rem; color:#cbd5e1; margin-bottom:8px;">
+              Список учеников берётся автоматически из текущего класса рулетки (сейчас: <b id="spLinkedClassName">8 «В» класс</b>). При необходимости можно отредактировать строки ниже и сохранить в текущий класс:
+            </p>
+            <textarea id="spClassTextarea" rows="11"></textarea>
+            <button type="button" class="btn btn-blue" style="margin-top:10px;" onclick="spSaveClass()">💾 Сохранить в текущий класс</button>
+          </div>
+
+          <div class="sp-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="font-size:1rem; font-weight:800;">📝 Тест: Квадратные уравнения (10 вопросов)</h3>
+              <button type="button" class="btn btn-light" style="padding:5px 10px; font-size:0.78rem;" onclick="spResetQuestions()">Сбросить</button>
+            </div>
+            <div id="spQEditorBox" style="max-height:360px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding-right:4px;"></div>
+            <button type="button" class="btn btn-green" style="margin-top:10px;" onclick="spSaveQuestions()">💾 Применить вопросы</button>
+          </div>
+        </div>
+
+        <div class="sp-card journal-wrap">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <h3 style="font-size:1.02rem; font-weight:800;">📊 Ведомость экспресс-теста (с автопереносом в общий журнал)</h3>
+              <p style="font-size:0.78rem; color:#cbd5e1;">«5»: 90–100% • «4»: 70–80% • «3»: 50–60% • «2»: ниже 50% (пропуски = неверно)</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-tab active" onclick="syncExpressGradesToJournal(true)">⭐ Занести в общий журнал</button>
+              <button type="button" class="btn btn-green" onclick="spDownloadCSV()">📥 Выгрузить CSV теста</button>
+              <button type="button" class="btn btn-light" onclick="spClearAnswers()">🗑️ Очистить ответы</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="journal-table">
+              <colgroup id="spTblColgroup"></colgroup>
+              <thead><tr id="spTblHead"></tr></thead>
+              <tbody id="spTblBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПОБЕДИТЕЛЯ -->
+  <div class="modal-overlay" id="winnerModal">
+    <div class="winner-card">
+      <div class="winner-ribbon">🏆 К доске приглашается</div>
+      <img id="winnerModalImg" class="winner-avatar" src="" alt="Победитель" />
+      <div id="winnerModalName" class="winner-fullname">Имя Фамилия</div>
+      <div id="winnerModalQuote" class="winner-quote">Докажи эту теорему блестяще!</div>
+      <div class="winner-grading-panel">
+        <div class="winner-grading-title">📝 Оценить ответ у доски:</div>
+        <div class="quick-grade-bar" id="winnerGradeButtons">
+          <button type="button" class="btn-grade-award btn-grade-5" data-award-grade="5">5</button>
+          <button type="button" class="btn-grade-award btn-grade-4" data-award-grade="4">4</button>
+          <button type="button" class="btn-grade-award btn-grade-3" data-award-grade="3">3</button>
+          <button type="button" class="btn-grade-award btn-grade-2" data-award-grade="2">2</button>
+          <button type="button" class="btn-grade-award btn-grade-plus" data-award-grade="+1">+1 балл</button>
+        </div>
+        <div id="winnerCurrentGradesLine" style="font-size: 0.74rem; color: #cbd5e1;"></div>
+      </div>
+      <div class="winner-buttons">
+        <button type="button" class="btn btn-emerald" id="btnWinnerContinue" style="padding: 11px 22px;">✅ Продолжить</button>
+        <button type="button" class="btn" id="btnWinnerSpinAgain" style="padding: 11px 18px;">🔄 Вызвать ещё раз</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ДИАЛОГОВОЕ ОКНО -->
+  <div class="modal-overlay" id="customDialogModal">
+    <div class="dialog-card">
+      <h3 id="dialogHead">Заголовок</h3>
+      <p id="dialogBody">Текст сообщения</p>
+      <input type="text" id="dialogTextInput" class="input-field" style="width: 100%; display: none;" />
+      <div class="dialog-buttons">
+        <button type="button" class="btn" id="btnDialogCancel">Отмена</button>
+        <button type="button" class="btn btn-tab active" id="btnDialogOk">ОК</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>
+    const STORAGE_KEY = "math_roulette_turdakhunov_v6";
+    const DEFAULT_TEACHER = "Шакир Закиржанович Турдахунов";
+
+    const DEFAULT_8V_STUDENTS = [
+      "Ажыбекова Сабира", "Акматов Умар", "Бактыбеков Тагайбек", "Бодягин Глеб",
+      "Болотова Жазэл", "Гуреева Кира", "Давлетбаев Бекжан", "Досумбаева Уулжан",
+      "Дюшебеков Акбар", "Дюшебеков Анвар", "Зарылбекова Акылай", "Ильичева Аделина",
+      "Исаев Нурдин", "Ишенбекова Мырзайым", "Канатова Айдина", "Касымбекова Асема",
+      "Копысова Полина", "Косарев Денис", "Кузнецова Виктория", "Купавская Вероника",
+      "Мельсова Перизат", "Молдошева Малика", "Родионова Мария", "Сабырбекова Арууке",
+      "Токтобеков Байэл", "Туратбекова Неля", "Шаршеева Даяна", "Эшиева Жибек"
+    ];
+
+    const COUNTING_RHYMES = [
+      "Раз, два, три, четыре, пять — квадрат будем мы решать!",
+      "Дискриминант нашёл ответ — кто выйдет к доске, а кто нет?",
+      "Парабола ветвями вверх — кого ждёт у доски успех?",
+      "Корни икс один, икс два — кто докажет без труда?",
+      "Теорема Виета в деле — кто у доски на этой неделе?",
+      "b в квадрате минус 4ac — кто решит пример в конце?",
+      "Пифагор и Виет в ряд — кто задаче будет рад?"
+    ];
+
+    const WINNER_QUOTES = [
+      "Найди дискриминант D = b² − 4ac и корни x₁, x₂ блестяще!",
+      "Квадратное уравнение само себя не решит — вперёд к доске!",
+      "Формула корней и теорема Виета на твоей стороне!",
+      "Весь 8 «В» класс в тебя верит! Ветви параболы смотрят вверх!",
+      "Пусть твой дискриминант сегодня всегда будет строго больше нуля (D > 0)!",
+      "Бонус: право выбрать любой пример из текущего номера!",
+      "Покажи мастер-класс по квадратным уравнениям у доски!"
+    ];
+
+    const GROUP_MATH_SUBTITLES = [
+      "Ветвь параболы a > 0", "Дискриминант D = b² − 4ac", "Корень уравнения x₁",
+      "Корень уравнения x₂", "Теорема Виета: x₁ + x₂", "Произведение корней: x₁ · x₂",
+      "Вершина параболы (x₀; y₀)", "Ось симметрии x = −b / 2a"
+    ];
+
+    const GROUP_BORDER_COLORS = ["#00e5ff", "#ffd12e", "#10b981", "#a855f7", "#fb7185", "#38bdf8", "#f59e0b", "#34d399"];
+
+    const PAIR_MATH_ROLES = [
+      "Дискриминант и Корни", "Теорема Виета", "Ветви параболы", "Вершина и Ось симметрии",
+      "Формула корней x₁,₂", "Неполные квадратные", "Коэффициенты a, b, c", "График y = ax² + bx + c",
+      "Разложение на множители", "Квадратный трёхчлен", "Проверка корней", "Уравнения с параметром",
+      "Симметрия параболы", "Сумма и произведение"
+    ];
+
+    const AVATAR_PALETTES = [
+      ["#0284c7", "#00e5ff"], ["#4f46e5", "#a855f7"], ["#059669", "#34d399"], ["#d97706", "#ffd12e"],
+      ["#e11d48", "#fb7185"], ["#7c3aed", "#c084fc"], ["#0891b2", "#2dd4bf"], ["#2563eb", "#60a5fa"]
+    ];
+
+    const MATH_SYMBOLS = ["ax²", "D>0", "x₁,₂", "√D", "Виет", "b²-4ac", "y=x²", "π", "∑", "Δ", "∞", "x₀"];
+
+    let state = {
+      teacherName: DEFAULT_TEACHER,
+      teacherPhoto: null,
+      classes: [],
+      currentClassId: "class_8v_default",
+      activeTab: "play",
+      animMode: "drum",
+      noRepeat: true,
+      soundEnabled: true,
+      isSpinning: false,
+      lastWinnerId: null,
+      groupCount: 4,
+      groupsOnlyPresent: true,
+      generatedGroups: [],
+      isGroupingAnim: false,
+      oddPairMode: "trio",
+      pairsOnlyPresent: true,
+      generatedPairs: [],
+      pairReserveStudent: null,
+      selectedPairSlot: null,
+      isPairingAnim: false,
+      timerDurationSec: 120,
+      timerRemainingSec: 120,
+      timerRunning: false,
+      timerCollapsed: false,
+      timerSoundEnabled: true,
+      pendingNewPhotoDataUrl: null,
+      studentIdForPhotoReplace: null
+    };
+
+    let timerIntervalId = null;
+    let audioCtx = null;
+
+    function unlockAudio() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
+      } catch (e) {}
+    }
+
+    function playTickSound(progressRatio) {
+      if (!state.soundEnabled) return;
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(340 + Math.round((progressRatio || 0) * 320), now);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } catch (e) {}
+    }
+
+    function playFanfareSound() {
+      if (!state.soundEnabled) return;
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        const baseTime = audioCtx.currentTime;
+        notes.forEach(function (freq, index) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          const start = baseTime + index * 0.09;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.16, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.45);
+        });
+      } catch (e) {}
+    }
+
+    function playTimerBeepSound(isFinalAlarm) {
+      if (!state.timerSoundEnabled) return;
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        if (!isFinalAlarm) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else {
+          [783.99, 987.77, 1174.66, 987.77, 1174.66].forEach(function (freq, idx) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            const st = now + idx * 0.14;
+            osc.frequency.setValueAtTime(freq, st);
+            gain.gain.setValueAtTime(0.001, st);
+            gain.gain.linearRampToValueAtTime(0.2, st + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, st + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(st);
+            osc.stop(st + 0.26);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function createTeacherDefaultSvg(teacherFullName) {
+      const words = (teacherFullName || "Ш Т").trim().split(/\s+/);
+      const initials = (words[0] ? words[0].charAt(0).toUpperCase() : "Ш") + (words[1] ? words[1].charAt(0).toUpperCase() : "Т");
+      const svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">' +
+        '<defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#1e3a8a"/><stop offset="50%" stop-color="#0284c7"/><stop offset="100%" stop-color="#f59e0b"/>' +
+        '</linearGradient></defs><rect width="240" height="240" fill="url(#tg)"/>' +
+        '<path d="M35 55 Q120 225 205 55" fill="none" stroke="rgba(255,209,46,0.45)" stroke-width="5"/>' +
+        '<circle cx="120" cy="120" r="102" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"/>' +
+        '<text x="120" y="136" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="80" font-weight="900">' + initials + '</text>' +
+        '<text x="120" y="196" text-anchor="middle" fill="#fde68a" font-family="Georgia, serif" font-size="22" font-weight="bold">ax²+bx+c=0</text></svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function createSvgAvatar(fullName, index) {
+      const clean = (fullName || "У").trim();
+      const words = clean.split(/\s+/);
+      let initials = words[0] ? words[0].charAt(0).toUpperCase() : "У";
+      if (words.length > 1 && words[1]) initials += words[1].charAt(0).toUpperCase();
+      const palette = AVATAR_PALETTES[Math.abs(index) % AVATAR_PALETTES.length];
+      const symbol = MATH_SYMBOLS[Math.abs(index) % MATH_SYMBOLS.length];
+      const svgString =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">' +
+        '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + palette[0] + '"/><stop offset="100%" stop-color="' + palette[1] + '"/>' +
+        '</linearGradient></defs><rect width="240" height="240" fill="url(#bg)"/>' +
+        '<path d="M40 52 Q120 215 200 52" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="4"/>' +
+        '<circle cx="120" cy="120" r="102" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-dasharray="9 7"/>' +
+        '<text x="120" y="136" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="80" font-weight="900">' + initials + '</text>' +
+        '<text x="120" y="196" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-family="Georgia, serif" font-size="23" font-weight="bold">' + symbol + '</text></svg>';
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
+    }
+
+    function compressImageFile(file) {
+      return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            try {
+              const maxSize = 300;
+              const canvas = document.createElement("canvas");
+              canvas.width = maxSize;
+              canvas.height = maxSize;
+              const ctx = canvas.getContext("2d");
+              const minSide = Math.min(img.width, img.height);
+              ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, maxSize, maxSize);
+              resolve(canvas.toDataURL("image/jpeg", 0.8));
+            } catch (err) { reject(err); }
+          };
+          img.onerror = function () { reject(new Error("Ошибка чтения изображения")); };
+          img.src = ev.target.result;
+        };
+        reader.onerror = function () { reject(new Error("Ошибка чтения файла")); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function ensureStudentGradesArray(student) {
+      if (!Array.isArray(student.grades)) student.grades = [];
+    }
+
+    function calculateStudentGradeStats(student) {
+      ensureStudentGradesArray(student);
+      const numericGrades = student.grades.filter(function (g) {
+        return typeof g.value === "number" && g.value >= 2 && g.value <= 5;
+      });
+      const bonusCount = student.grades.filter(function (g) { return g.value === "+1"; }).length;
+      if (numericGrades.length === 0) {
+        return {
+          avg: null,
+          avgFormatted: bonusCount > 0 ? ("+" + bonusCount + " б.") : "—",
+          rounded: "—",
+          numericCount: 0,
+          bonusCount: bonusCount
+        };
+      }
+      const sum = numericGrades.reduce(function (acc, g) { return acc + g.value; }, 0);
+      const clampedAvg = Math.min(5.0, sum / numericGrades.length + bonusCount * 0.15);
+      return {
+        avg: clampedAvg,
+        avgFormatted: clampedAvg.toFixed(2),
+        rounded: String(Math.round(clampedAvg)),
+        numericCount: numericGrades.length,
+        bonusCount: bonusCount
+      };
+    }
+
+    function addGradeToStudent(studentId, gradeValue, contextLabel, replaceSameContext) {
+      const cls = getCurrentClass();
+      if (!cls) return;
+      const student = cls.students.find(function (s) { return s.id === studentId; });
+      if (!student) return;
+      ensureStudentGradesArray(student);
+
+      if (replaceSameContext && contextLabel) {
+        student.grades = student.grades.filter(function (g) { return g.context !== contextLabel; });
+      }
+
+      const parsedVal = gradeValue === "+1" ? "+1" : Number(gradeValue);
+      const now = new Date();
+      const timeStr =
+        String(now.getDate()).padStart(2, "0") + "." +
+        String(now.getMonth() + 1).padStart(2, "0") + " " +
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+      student.grades.push({
+        id: "gr_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+        value: parsedVal,
+        context: contextLabel || "Урок",
+        time: timeStr
+      });
+
+      saveToStorage();
+      renderAll();
+      if (!replaceSameContext) {
+        showToast("⭐ " + student.name + ": выставлено «" + parsedVal + "»");
+      }
+    }
+
+    function removeGradeFromStudent(studentId, gradeId) {
+      const cls = getCurrentClass();
+      if (!cls) return;
+      const student = cls.students.find(function (s) { return s.id === studentId; });
+      if (!student) return;
+      ensureStudentGradesArray(student);
+      student.grades = student.grades.filter(function (g) { return g.id !== gradeId; });
+      saveToStorage();
+      renderAll();
+      showToast("🗑️ Оценка удалена");
+    }
+
+    function getGradeChipClass(val) {
+      if (val === 5) return "grade-val-5";
+      if (val === 4) return "grade-val-4";
+      if (val === 3) return "grade-val-3";
+      if (val === 2) return "grade-val-2";
+      return "grade-val-plus";
+    }
+
+    function buildDefault8VClass() {
+      return {
+        id: "class_8v_default",
+        name: "8 «В» класс",
+        students: DEFAULT_8V_STUDENTS.map(function (name, idx) {
+          return {
+            id: "st_8v_" + (idx + 1),
+            name: name,
+            photo: createSvgAvatar(name, idx),
+            present: true,
+            called: false,
+            grades: [],
+            colorIndex: idx
+          };
+        })
+      };
+    }
+
+    function normalizeClassesData(classesArr) {
+      classesArr.forEach(function (c) {
+        if (Array.isArray(c.students)) {
+          c.students.forEach(function (st) { ensureStudentGradesArray(st); });
+        }
+      });
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.classes) && parsed.classes.length > 0) {
+            state.teacherName = parsed.teacherName || DEFAULT_TEACHER;
+            state.teacherPhoto = parsed.teacherPhoto || null;
+            state.classes = parsed.classes;
+            normalizeClassesData(state.classes);
+            state.currentClassId = parsed.currentClassId || parsed.classes[0].id;
+            state.noRepeat = parsed.noRepeat !== undefined ? Boolean(parsed.noRepeat) : true;
+            state.soundEnabled = parsed.soundEnabled !== undefined ? Boolean(parsed.soundEnabled) : true;
+            state.animMode = parsed.animMode === "count" ? "count" : "drum";
+            state.groupCount = parsed.groupCount >= 2 && parsed.groupCount <= 12 ? parsed.groupCount : 4;
+            state.groupsOnlyPresent = parsed.groupsOnlyPresent !== undefined ? Boolean(parsed.groupsOnlyPresent) : true;
+            state.oddPairMode = parsed.oddPairMode === "reserve" ? "reserve" : "trio";
+            state.pairsOnlyPresent = parsed.pairsOnlyPresent !== undefined ? Boolean(parsed.pairsOnlyPresent) : true;
+            if (parsed.timerDurationSec >= 5 && parsed.timerDurationSec <= 5999) {
+              state.timerDurationSec = parsed.timerDurationSec;
+              state.timerRemainingSec = parsed.timerDurationSec;
+            }
+            state.timerCollapsed = Boolean(parsed.timerCollapsed);
+            state.timerSoundEnabled = parsed.timerSoundEnabled !== undefined ? Boolean(parsed.timerSoundEnabled) : true;
+            return;
+          }
+        }
+      } catch (err) {}
+
+      state.teacherName = DEFAULT_TEACHER;
+      state.teacherPhoto = null;
+      state.classes = [buildDefault8VClass()];
+      state.currentClassId = "class_8v_default";
+      saveToStorage();
+    }
+
+    function saveToStorage() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          teacherName: state.teacherName,
+          teacherPhoto: state.teacherPhoto,
+          classes: state.classes,
+          currentClassId: state.currentClassId,
+          noRepeat: state.noRepeat,
+          soundEnabled: state.soundEnabled,
+          animMode: state.animMode,
+          groupCount: state.groupCount,
+          groupsOnlyPresent: state.groupsOnlyPresent,
+          oddPairMode: state.oddPairMode,
+          pairsOnlyPresent: state.pairsOnlyPresent,
+          timerDurationSec: state.timerDurationSec,
+          timerCollapsed: state.timerCollapsed,
+          timerSoundEnabled: state.timerSoundEnabled
+        }));
+      } catch (err) {
+        showToast("⚠️ Память браузера переполнена.");
+      }
+    }
+
+    function getCurrentClass() {
+      let found = state.classes.find(function (c) { return c.id === state.currentClassId; });
+      if (!found && state.classes.length > 0) {
+        found = state.classes[0];
+        state.currentClassId = found.id;
+      }
+      return found || null;
+    }
+
+    function getEligibleStudents() {
+      const cls = getCurrentClass();
+      if (!cls) return [];
+      const presentStudents = cls.students.filter(function (s) { return s.present; });
+      return state.noRepeat ? presentStudents.filter(function (s) { return !s.called; }) : presentStudents;
+    }
+
+    function showToast(message) {
+      const stack = document.getElementById("toastStack");
+      const item = document.createElement("div");
+      item.className = "toast-item";
+      item.textContent = message;
+      stack.appendChild(item);
+      setTimeout(function () {
+        if (item.parentNode) item.parentNode.removeChild(item);
+      }, 3200);
+    }
+
+    function openDialog(options) {
+      return new Promise(function (resolve) {
+        const modal = document.getElementById("customDialogModal");
+        const head = document.getElementById("dialogHead");
+        const body = document.getElementById("dialogBody");
+        const input = document.getElementById("dialogTextInput");
+        const btnCancel = document.getElementById("btnDialogCancel");
+        const btnOk = document.getElementById("btnDialogOk");
+
+        head.textContent = options.title || "Подтверждение";
+        body.textContent = options.message || "";
+        if (options.withInput) {
+          input.style.display = "block";
+          input.value = options.defaultValue || "";
+        } else {
+          input.style.display = "none";
+          input.value = "";
+        }
+        modal.classList.add("open");
+        if (options.withInput) {
+          setTimeout(function () { input.focus(); input.select(); }, 30);
+        }
+
+        function cleanup(result) {
+          modal.classList.remove("open");
+          btnCancel.removeEventListener("click", onCancel);
+          btnOk.removeEventListener("click", onConfirm);
+          input.removeEventListener("keydown", onKeyDown);
+          resolve(result);
+        }
+        function onCancel() { cleanup(null); }
+        function onConfirm() { cleanup(options.withInput ? input.value.trim() : true); }
+        function onKeyDown(e) {
+          if (e.key === "Enter") { e.preventDefault(); onConfirm(); }
+          else if (e.key === "Escape") { e.preventDefault(); onCancel(); }
+        }
+        btnCancel.addEventListener("click", onCancel);
+        btnOk.addEventListener("click", onConfirm);
+        input.addEventListener("keydown", onKeyDown);
+      });
+    }
+
+    function formatSecondsMMSS(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds));
+      return String(Math.floor(safe / 60)).padStart(2, "0") + ":" + String(safe % 60).padStart(2, "0");
+    }
+
+    function renderTimerView() {
+      const widget = document.getElementById("timerWidget");
+      const formatted = formatSecondsMMSS(state.timerRemainingSec);
+      document.getElementById("timerMiniReadout").textContent = formatted;
+      document.getElementById("timerBigDigits").textContent = formatted;
+      document.getElementById("chkTimerSound").checked = state.timerSoundEnabled;
+      widget.classList.toggle("collapsed", state.timerCollapsed);
+      document.getElementById("btnTimerToggleCollapse").textContent = state.timerCollapsed ? "🔽 Развернуть" : "🔼 Свернуть";
+
+      const circumference = 263.89;
+      const ratio = state.timerDurationSec > 0 ? Math.max(0, Math.min(1, state.timerRemainingSec / state.timerDurationSec)) : 0;
+      document.getElementById("timerRingProgress").style.strokeDashoffset = String((circumference * (1 - ratio)).toFixed(2));
+
+      document.getElementById("btnTimerStart").disabled = state.timerRunning || state.timerRemainingSec <= 0;
+      document.getElementById("btnTimerPause").disabled = !state.timerRunning;
+      document.getElementById("btnTimerQuickStart").textContent = state.timerRunning ? "⏸ Пауза" : "▶ Старт";
+
+      document.querySelectorAll("#timerPresetsRow .btn-preset").forEach(function (btn) {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-seconds")) === state.timerDurationSec);
+      });
+    }
+
+    function setTimerDuration(seconds) {
+      if (timerIntervalId !== null) { clearInterval(timerIntervalId); timerIntervalId = null; }
+      state.timerRunning = false;
+      const clamped = Math.max(5, Math.min(5999, Math.floor(seconds)));
+      state.timerDurationSec = clamped;
+      state.timerRemainingSec = clamped;
+      document.getElementById("inputTimerMin").value = String(Math.floor(clamped / 60));
+      document.getElementById("inputTimerSec").value = String(clamped % 60);
+      saveToStorage();
+      renderTimerView();
+    }
+
+    function renderClassSelector() {
+      const select = document.getElementById("classSelector");
+      select.innerHTML = "";
+      state.classes.forEach(function (cls) {
+        const opt = document.createElement("option");
+        opt.value = cls.id;
+        opt.textContent = cls.name + " (" + cls.students.length + ")";
+        if (cls.id === state.currentClassId) opt.selected = true;
+        select.appendChild(opt);
+      });
+      const current = getCurrentClass();
+      document.getElementById("badgeClassCount").textContent = String(current ? current.students.length : 0);
+      document.getElementById("btnRemoveClass").disabled = state.classes.length <= 1;
+    }
+
+    function renderPlayControls() {
+      const cls = getCurrentClass();
+      const totalPresent = cls ? cls.students.filter(function (s) { return s.present; }).length : 0;
+      const eligible = getEligibleStudents().length;
+      document.getElementById("chkNoRepeat").checked = state.noRepeat;
+      document.getElementById("chkSound").checked = state.soundEnabled;
+      document.getElementById("roundStatusBadge").textContent = "Готовы к доске: " + eligible + " из " + totalPresent;
+      const isDrum = state.animMode === "drum";
+      document.getElementById("btnModeDrum").classList.toggle("active", isDrum);
+      document.getElementById("btnModeCount").classList.toggle("active", !isDrum);
+      document.getElementById("drumStage").classList.toggle("active", isDrum);
+      document.getElementById("countingGrid").classList.toggle("active", !isDrum);
+    }
+
+    function renderArenaView() {
+      const cls = getCurrentClass();
+      const eligible = getEligibleStudents();
+      const pool = eligible.length > 0 ? eligible : (cls ? cls.students.filter(function (s) { return s.present; }) : []);
+
+      if (pool.length > 0) {
+        const prevSt = pool[(pool.length - 1) % pool.length];
+        const currSt = pool[0];
+        const nextSt = pool[1 % pool.length];
+        document.getElementById("drumPrevImg").src = prevSt.photo;
+        document.getElementById("drumPrevName").textContent = prevSt.name;
+        document.getElementById("drumCenterImg").src = currSt.photo;
+        document.getElementById("drumCenterName").textContent = currSt.name;
+        document.getElementById("drumNextImg").src = nextSt.photo;
+        document.getElementById("drumNextName").textContent = nextSt.name;
+      }
+
+      const grid = document.getElementById("countingGrid");
+      grid.innerHTML = "";
+      if (!cls) return;
+
+      cls.students.filter(function (s) { return s.present; }).forEach(function (student) {
+        const card = document.createElement("div");
+        card.className = "grid-student-card" + (state.noRepeat && student.called ? " already-called" : "");
+        card.setAttribute("data-student-id", student.id);
+        if (student.called) {
+          const mark = document.createElement("span");
+          mark.className = "called-mark";
+          mark.textContent = "✓ Был";
+          card.appendChild(mark);
+        }
+        const img = document.createElement("img");
+        img.src = student.photo;
+        img.alt = student.name;
+        const nameDiv = document.createElement("div");
+        nameDiv.className = "grid-name";
+        nameDiv.textContent = student.name;
+        card.appendChild(img);
+        card.appendChild(nameDiv);
+        if (student.grades && student.grades.length > 0) {
+          const avgBadge = document.createElement("div");
+          avgBadge.className = "grid-avg-badge";
+          avgBadge.textContent = "Ср: " + calculateStudentGradeStats(student).avgFormatted;
+          card.appendChild(avgBadge);
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function createMiniGradeStripElement(studentId, contextLabel) {
+      const strip = document.createElement("div");
+      strip.className = "mini-grade-strip";
+      [5, 4, 3, 2].forEach(function (val) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-g-btn g" + val;
+        btn.textContent = String(val);
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          addGradeToStudent(studentId, val, contextLabel, false);
+        });
+        strip.appendChild(btn);
+      });
+      return strip;
+    }
+
+    function renderManageCards() {
+      const container = document.getElementById("manageCardsGrid");
+      container.innerHTML = "";
+      const cls = getCurrentClass();
+      if (!cls) return;
+
+      cls.students.forEach(function (student, index) {
+        ensureStudentGradesArray(student);
+        const stats = calculateStudentGradeStats(student);
+        const card = document.createElement("div");
+        card.className = "student-manage-card" + (student.present ? "" : " is-absent");
+        card.setAttribute("data-student-id", student.id);
+
+        const numTag = document.createElement("span");
+        numTag.className = "student-number-tag";
+        numTag.textContent = "#" + (index + 1);
+
+        const avgTag = document.createElement("span");
+        avgTag.className = "student-avg-tag";
+        avgTag.textContent = "Ср: " + stats.avgFormatted;
+
+        const avatarBox = document.createElement("div");
+        avatarBox.className = "avatar-upload-trigger";
+        avatarBox.setAttribute("data-action", "change-photo");
+        const img = document.createElement("img");
+        img.src = student.photo;
+        img.alt = student.name;
+        const overlay = document.createElement("div");
+        overlay.className = "avatar-upload-overlay";
+        overlay.textContent = "📸 Загрузить фото";
+        avatarBox.appendChild(img);
+        avatarBox.appendChild(overlay);
+
+        const nameBtn = document.createElement("div");
+        nameBtn.className = "student-name-editable";
+        nameBtn.setAttribute("data-action", "edit-name");
+        nameBtn.textContent = student.name;
+
+        const gradesBox = document.createElement("div");
+        gradesBox.className = "card-grades-box";
+        const gradesList = document.createElement("div");
+        gradesList.className = "card-grades-list";
+
+        if (student.grades.length === 0) {
+          const emptyHint = document.createElement("span");
+          emptyHint.style.fontSize = "0.78rem";
+          emptyHint.style.color = "#94a3b8";
+          emptyHint.textContent = "Оценок пока нет";
+          gradesList.appendChild(emptyHint);
+        } else {
+          student.grades.forEach(function (gr) {
+            const chip = document.createElement("span");
+            chip.className = "grade-chip " + getGradeChipClass(gr.value);
+            chip.textContent = String(gr.value);
+            chip.title = (gr.context || "Урок") + " — нажмите для удаления";
+            chip.addEventListener("click", function () { removeGradeFromStudent(student.id, gr.id); });
+            gradesList.appendChild(chip);
+          });
+        }
+        gradesBox.appendChild(gradesList);
+        gradesBox.appendChild(createMiniGradeStripElement(student.id, "Карточка ученика"));
+
+        const bottomRow = document.createElement("div");
+        bottomRow.className = "card-bottom-actions";
+        const presenceBtn = document.createElement("button");
+        presenceBtn.type = "button";
+        presenceBtn.className = "btn-presence" + (student.present ? "" : " absent");
+        presenceBtn.setAttribute("data-action", "toggle-presence");
+        presenceBtn.textContent = student.present ? "✅ На уроке" : "🚫 Отсутствует";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-icon btn-danger";
+        delBtn.setAttribute("data-action", "delete-student");
+        delBtn.textContent = "🗑️";
+
+        bottomRow.appendChild(presenceBtn);
+        bottomRow.appendChild(delBtn);
+        card.appendChild(numTag);
+        card.appendChild(avgTag);
+        card.appendChild(avatarBox);
+        card.appendChild(nameBtn);
+        card.appendChild(gradesBox);
+        card.appendChild(bottomRow);
+        container.appendChild(card);
+      });
+    }
+
+    function shuffleArrayFisherYates(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function renderGroupsView(isAnimating) {
+      document.getElementById("groupCountValue").textContent = String(state.groupCount);
+      document.getElementById("chkGroupsOnlyPresent").checked = state.groupsOnlyPresent;
+      document.querySelectorAll("#quickGroupPills .quick-g-btn").forEach(function (btn) {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-gcount")) === state.groupCount);
+      });
+      const container = document.getElementById("groupsBoardContainer");
+      const summaryEl = document.getElementById("groupsSummaryText");
+      document.getElementById("btnReshuffleGroups").disabled = !state.generatedGroups.length || isAnimating;
+      document.getElementById("btnCopyGroups").disabled = !state.generatedGroups.length || isAnimating;
+
+      if (!state.generatedGroups.length) {
+        summaryEl.textContent = "📐 Выберите количество групп и нажмите «Разделить на группы»";
+        container.innerHTML = '<div class="groups-empty-state"><div style="font-size:2.4rem;">🧩📐</div><div style="font-weight:800;color:#fff;">Группы ещё не сформированы</div></div>';
+        return;
+      }
+
+      const totalDistributed = state.generatedGroups.reduce(function (acc, g) { return acc + g.members.length; }, 0);
+      summaryEl.textContent = "✅ Сформировано групп: " + state.generatedGroups.length + " • Распределено учеников: " + totalDistributed;
+
+      const board = document.createElement("div");
+      board.className = "groups-board";
+      state.generatedGroups.forEach(function (group, gIdx) {
+        const card = document.createElement("div");
+        card.className = "group-card";
+        card.style.borderColor = group.color;
+        card.innerHTML =
+          '<div class="group-card-header"><div><div class="group-title" style="color:' + group.color + '">' + group.title +
+          '</div><div class="group-math-sub">' + group.subtitle + '</div></div><span class="group-size-pill">' + group.members.length + ' чел.</span></div>';
+        const list = document.createElement("div");
+        list.className = "group-members-list";
+        group.members.forEach(function (member, mIdx) {
+          const row = document.createElement("div");
+          row.className = "group-member-row";
+          const img = document.createElement("img"); img.src = member.photo; img.alt = member.name;
+          const nameSpan = document.createElement("div"); nameSpan.className = "group-member-name"; nameSpan.textContent = (mIdx + 1) + ". " + member.name;
+          const moveSelect = document.createElement("select");
+          moveSelect.className = "group-move-select";
+          moveSelect.setAttribute("data-from-group", String(gIdx));
+          moveSelect.setAttribute("data-member-id", member.id);
+          state.generatedGroups.forEach(function (_, tIdx) {
+            const opt = document.createElement("option");
+            opt.value = String(tIdx); opt.textContent = "Гр. " + (tIdx + 1);
+            if (tIdx === gIdx) opt.selected = true;
+            moveSelect.appendChild(opt);
+          });
+          row.appendChild(img); row.appendChild(nameSpan);
+          row.appendChild(createMiniGradeStripElement(member.id, group.title));
+          row.appendChild(moveSelect);
+          list.appendChild(row);
+        });
+        card.appendChild(list);
+        board.appendChild(card);
+      });
+      container.innerHTML = "";
+      container.appendChild(board);
+    }
+
+    function renderPairsView(isAnimating) {
+      document.getElementById("chkPairsOnlyPresent").checked = state.pairsOnlyPresent;
+      document.querySelectorAll("#oddPairModePills .mode-pill").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-oddmode") === state.oddPairMode);
+      });
+      const container = document.getElementById("pairsBoardContainer");
+      const summaryEl = document.getElementById("pairsSummaryText");
+      document.getElementById("btnReshufflePairs").disabled = !state.generatedPairs.length || isAnimating;
+      document.getElementById("btnCopyPairs").disabled = !state.generatedPairs.length || isAnimating;
+
+      if (!state.generatedPairs.length) {
+        summaryEl.textContent = "📐 Нажмите «Разбить на пары», чтобы сформировать рабочие пары учеников";
+        container.innerHTML = '<div class="groups-empty-state"><div style="font-size:2.4rem;">🤝📐</div><div style="font-weight:800;color:#fff;">Пары ещё не сформированы</div></div>';
+        return;
+      }
+
+      summaryEl.textContent = "✅ Сформировано пар: " + state.generatedPairs.length + (state.selectedPairSlot ? " • Выбран 1 ученик — кликните на второго!" : " • Кликните на двух учеников для обмена");
+      const wrapper = document.createElement("div");
+      wrapper.style.display = "flex"; wrapper.style.flexDirection = "column"; wrapper.style.gap = "16px";
+
+      if (state.pairReserveStudent) {
+        const banner = document.createElement("div");
+        banner.className = "pair-reserve-banner";
+        banner.innerHTML = '<div><b style="color:var(--gold);">Консультант / к доске:</b> ' + state.pairReserveStudent.name + '</div>';
+        banner.appendChild(createMiniGradeStripElement(state.pairReserveStudent.id, "Консультант (пары)"));
+        wrapper.appendChild(banner);
+      }
+
+      const board = document.createElement("div");
+      board.className = "pairs-board";
+      state.generatedPairs.forEach(function (pair, pIdx) {
+        const card = document.createElement("div");
+        card.className = "pair-card";
+        card.innerHTML = '<div class="pair-card-header"><div class="pair-title">' + pair.title + '</div><span class="pair-role-badge">' + pair.role + '</span></div>';
+        const row = document.createElement("div");
+        row.className = "pair-partners-row";
+        pair.members.forEach(function (member, mIdx) {
+          if (mIdx > 0) {
+            const link = document.createElement("div"); link.className = "pair-link-icon"; link.textContent = "⇄";
+            row.appendChild(link);
+          }
+          const slot = document.createElement("div");
+          slot.className = "pair-student-slot" + (state.selectedPairSlot && state.selectedPairSlot.pairIdx === pIdx && state.selectedPairSlot.memberIdx === mIdx ? " swap-selected" : "");
+          slot.setAttribute("data-pair-idx", String(pIdx));
+          slot.setAttribute("data-member-idx", String(mIdx));
+          const img = document.createElement("img"); img.src = member.photo; img.alt = member.name;
+          const nameDiv = document.createElement("div"); nameDiv.className = "pair-student-name"; nameDiv.textContent = member.name;
+          slot.appendChild(img); slot.appendChild(nameDiv);
+          slot.appendChild(createMiniGradeStripElement(member.id, pair.title));
+          row.appendChild(slot);
+        });
+        card.appendChild(row);
+        board.appendChild(card);
+      });
+      wrapper.appendChild(board);
+      container.innerHTML = "";
+      container.appendChild(wrapper);
+    }
+
+    function renderGradesJournal() {
+      const cls = getCurrentClass();
+      const statsGrid = document.getElementById("gradesStatsGrid");
+      const tbody = document.getElementById("gradesTableBody");
+      if (!cls) return;
+
+      let totalGradesCount = 0, sumNumeric = 0, countNumeric = 0, countFives = 0, evaluatedStudentsCount = 0;
+      cls.students.forEach(function (st) {
+        ensureStudentGradesArray(st);
+        if (st.grades.length > 0) evaluatedStudentsCount++;
+        st.grades.forEach(function (g) {
+          totalGradesCount++;
+          if (typeof g.value === "number") { sumNumeric += g.value; countNumeric++; if (g.value === 5) countFives++; }
+        });
+      });
+
+      const classAvg = countNumeric > 0 ? (sumNumeric / countNumeric).toFixed(2) : "—";
+      statsGrid.innerHTML =
+        '<div class="grade-stat-card"><span class="grade-stat-label">Всего оценок в классе</span><span class="grade-stat-val">' + totalGradesCount + '</span></div>' +
+        '<div class="grade-stat-card"><span class="grade-stat-label">Оценено учеников</span><span class="grade-stat-val">' + evaluatedStudentsCount + ' из ' + cls.students.length + '</span></div>' +
+        '<div class="grade-stat-card"><span class="grade-stat-label">Средний балл класса</span><span class="grade-stat-val">' + classAvg + '</span></div>' +
+        '<div class="grade-stat-card"><span class="grade-stat-label">Отличных оценок («5»)</span><span class="grade-stat-val" style="color:#34d399;">' + countFives + '</span></div>';
+
+      tbody.innerHTML = "";
+      cls.students.forEach(function (student, idx) {
+        const stats = calculateStudentGradeStats(student);
+        const tr = document.createElement("tr");
+
+        const tdNum = document.createElement("td");
+        tdNum.style.fontWeight = "800"; tdNum.style.color = "#7dd3fc"; tdNum.textContent = String(idx + 1);
+
+        const tdStudent = document.createElement("td");
+        tdStudent.innerHTML = '<div class="journal-student-cell"><img src="' + student.photo + '" alt="" /><div><div style="font-weight:800;">' + student.name + '</div><div style="font-size:0.75rem;color:' + (student.present ? '#6ee7b7' : '#fda4af') + '">' + (student.present ? 'На уроке' : 'Отсутствует') + '</div></div></div>';
+
+        const tdGrades = document.createElement("td");
+        const flow = document.createElement("div"); flow.className = "journal-grades-flow";
+        if (student.grades.length === 0) {
+          flow.innerHTML = '<span style="color:#94a3b8;font-size:0.84rem;">Нет оценок</span>';
+        } else {
+          student.grades.forEach(function (gr) {
+            const chip = document.createElement("span");
+            chip.className = "grade-chip " + getGradeChipClass(gr.value);
+            chip.textContent = String(gr.value) + (gr.context === "Экспресс-тест" ? " ⚡" : " ×");
+            chip.title = (gr.context || "Урок") + " (" + (gr.time || "") + ") — нажмите для удаления";
+            chip.addEventListener("click", function () { removeGradeFromStudent(student.id, gr.id); });
+            flow.appendChild(chip);
+          });
+        }
+        tdGrades.appendChild(flow);
+
+        const tdAvg = document.createElement("td");
+        tdAvg.innerHTML = '<span class="journal-avg-pill">' + stats.avgFormatted + '</span>';
+
+        const tdRounded = document.createElement("td");
+        tdRounded.style.fontWeight = "900"; tdRounded.style.fontSize = "1.05rem"; tdRounded.textContent = stats.rounded;
+
+        const tdActions = document.createElement("td");
+        const bar = document.createElement("div"); bar.style.display = "flex"; bar.style.gap = "5px";
+        [5, 4, 3, 2, "+1"].forEach(function (val) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mini-g-btn " + (val === "+1" ? "" : ("g" + val));
+          if (val === "+1") { btn.style.width = "32px"; btn.style.background = "rgba(168,85,247,0.35)"; btn.style.borderColor = "#c084fc"; btn.style.color = "#e9d5ff"; }
+          btn.textContent = String(val);
+          btn.addEventListener("click", function () { addGradeToStudent(student.id, val, "Журнал", false); });
+          bar.appendChild(btn);
+        });
+        tdActions.appendChild(bar);
+
+        tr.appendChild(tdNum); tr.appendChild(tdStudent); tr.appendChild(tdGrades);
+        tr.appendChild(tdAvg); tr.appendChild(tdRounded); tr.appendChild(tdActions);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAll() {
+      document.getElementById("teacherNameText").textContent = state.teacherName;
+      document.getElementById("teacherAvatarImg").src = state.teacherPhoto || createTeacherDefaultSvg(state.teacherName);
+      renderTimerView();
+      renderClassSelector();
+      renderPlayControls();
+      renderArenaView();
+      renderManageCards();
+      renderGroupsView(false);
+      renderPairsView(false);
+      renderGradesJournal();
+      spSyncStudentsFromRoulette(false);
+    }
+
+    function startSelectionSpin() {
+      if (state.isSpinning) return;
+      unlockAudio();
+      const cls = getCurrentClass();
+      if (!cls || !cls.students.length) return;
+      const candidates = getEligibleStudents();
+      if (!candidates.length) {
+        showToast("🎉 Все присутствующие ученики уже побывали у доски! Нажмите «Сбросить раунд».");
+        return;
+      }
+
+      state.isSpinning = true;
+      const btnLaunch = document.getElementById("btnLaunchSpin");
+      const btnLabel = document.getElementById("btnLaunchLabel");
+      btnLaunch.disabled = true;
+      btnLabel.textContent = "ВЫБИРАЕМ УЧЕНИКА...";
+      document.getElementById("rhymeText").textContent = "📐 " + COUNTING_RHYMES[Math.floor(Math.random() * COUNTING_RHYMES.length)];
+
+      const winner = candidates[Math.floor(Math.random() * candidates.length)];
+      const totalSteps = 26 + Math.floor(Math.random() * 9);
+      let currentStep = 0;
+      const sequence = [];
+      for (let i = 0; i < totalSteps - 1; i++) {
+        sequence.push(candidates[Math.floor(Math.random() * candidates.length)]);
+      }
+      sequence.push(winner);
+
+      function stepAnimation() {
+        const activeStudent = sequence[currentStep];
+        const progress = currentStep / totalSteps;
+        playTickSound(progress);
+
+        if (state.animMode === "drum") {
+          const idx = candidates.indexOf(activeStudent);
+          const prevSt = candidates[(idx - 1 + candidates.length) % candidates.length];
+          const nextSt = candidates[(idx + 1) % candidates.length];
+          document.getElementById("drumPrevImg").src = prevSt.photo;
+          document.getElementById("drumPrevName").textContent = prevSt.name;
+          document.getElementById("drumCenterImg").src = activeStudent.photo;
+          document.getElementById("drumCenterName").textContent = activeStudent.name;
+          document.getElementById("drumNextImg").src = nextSt.photo;
+          document.getElementById("drumNextName").textContent = nextSt.name;
+        } else {
+          document.querySelectorAll("#countingGrid .grid-student-card").forEach(function (cardEl) {
+            cardEl.classList.toggle("marker-active", cardEl.getAttribute("data-student-id") === activeStudent.id);
+          });
+        }
+
+        currentStep++;
+        if (currentStep < totalSteps) {
+          setTimeout(stepAnimation, Math.round(55 + Math.pow(progress, 2.3) * 290));
+        } else {
+          winner.called = true;
+          state.lastWinnerId = winner.id;
+          saveToStorage();
+          state.isSpinning = false;
+          btnLaunch.disabled = false;
+          btnLabel.textContent = "КРУТИТЬ / ВЫБРАТЬ К ДОСКЕ";
+          renderPlayControls();
+          renderArenaView();
+          playFanfareSound();
+          launchConfetti();
+          document.getElementById("winnerModalImg").src = winner.photo;
+          document.getElementById("winnerModalName").textContent = winner.name;
+          document.getElementById("winnerModalQuote").textContent = "💡 " + WINNER_QUOTES[Math.floor(Math.random() * WINNER_QUOTES.length)];
+          const stInfo = calculateStudentGradeStats(winner);
+          document.getElementById("winnerCurrentGradesLine").textContent =
+            winner.grades.length ? ("Текущие оценки: " + winner.grades.map(function (g) { return g.value; }).join(", ") + " (Ср: " + stInfo.avgFormatted + ")") : "Текущие оценки: пока нет";
+          document.getElementById("winnerModal").classList.add("open");
+        }
+      }
+      stepAnimation();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#ffd12e", "#00e5ff", "#10b981", "#a855f7", "#f43f5e", "#ffffff"];
+      const pieces = [];
+      for (let i = 0; i < 80; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width, y: -20 - Math.random() * canvas.height * 0.4,
+          w: 8 + Math.random() * 8, h: 6 + Math.random() * 6, color: colors[i % colors.length],
+          vx: -2.5 + Math.random() * 5, vy: 3 + Math.random() * 5, rot: Math.random() * Math.PI * 2, vRot: -0.1 + Math.random() * 0.2
+        });
+      }
+      let frames = 0;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(function (p) {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ========================================================================
+       МОДУЛЬ ЭКСПРЕСС-ТЕСТА
+       ======================================================================== */
+    const spQR = (function () {
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let v = 1;
+      for (let i = 0; i < 255; i++) { EXP[i] = v; LOG[v] = i; v <<= 1; if (v & 0x100) v ^= 0x11d; }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      const mul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+      function genPoly(deg) {
+        let p = [1];
+        for (let i = 0; i < deg; i++) {
+          const n = new Array(p.length + 1).fill(0);
+          for (let j = 0; j < p.length; j++) { n[j] ^= p[j]; n[j + 1] ^= mul(p[j], EXP[i]); }
+          p = n;
+        }
+        return p;
+      }
+      function rs(data, ecLen) {
+        const g = genPoly(ecLen), out = new Uint8Array(data.length + ecLen);
+        out.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const c = out[i];
+          if (c !== 0) for (let j = 0; j < g.length; j++) out[i + j] ^= mul(g[j], c);
+        }
+        return out.slice(data.length);
+      }
+      const VER = [null, [26, 7, 1, []], [44, 10, 1, [6, 18]], [70, 15, 1, [6, 22]], [100, 20, 1, [6, 26]], [134, 26, 1, [6, 30]], [172, 18, 2, [6, 34]]];
+      function build(text) {
+        const utf8 = new TextEncoder().encode(text);
+        let ver = 1;
+        for (let i = 1; i <= 6; i++) {
+          const [tot, ec, blk] = VER[i];
+          if (utf8.length + 2 <= tot - ec * blk) { ver = i; break; }
+          if (i === 6) ver = 6;
+        }
+        const [totCW, ecCW, nBlk, align] = VER[ver];
+        const dataCW = totCW - ecCW * nBlk;
+        const bits = [];
+        const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        push(0b0100, 4);
+        const bytes = utf8.slice(0, dataCW - 2);
+        push(bytes.length, 8);
+        for (const b of bytes) push(b, 8);
+        push(0, Math.min(4, dataCW * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+        const dArr = new Uint8Array(dataCW);
+        for (let i = 0; i < bits.length / 8; i++) {
+          let byte = 0;
+          for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i * 8 + b];
+          dArr[i] = byte;
+        }
+        const pad = [0xec, 0x11];
+        for (let i = bits.length / 8, p = 0; i < dataCW; i++, p ^= 1) dArr[i] = pad[p];
+        const baseLen = Math.floor(dataCW / nBlk), rem = dataCW % nBlk;
+        const dBlocks = [], eBlocks = [];
+        let off = 0;
+        for (let b = 0; b < nBlk; b++) {
+          const len = baseLen + (b >= nBlk - rem ? 1 : 0);
+          const sl = dArr.slice(off, off + len); off += len;
+          dBlocks.push(sl); eBlocks.push(rs(sl, ecCW));
+        }
+        const cw = [];
+        const maxL = Math.max(...dBlocks.map(x => x.length));
+        for (let i = 0; i < maxL; i++) for (let b = 0; b < nBlk; b++) if (i < dBlocks[b].length) cw.push(dBlocks[b][i]);
+        for (let i = 0; i < ecCW; i++) for (let b = 0; b < nBlk; b++) cw.push(eBlocks[b][i]);
+        const sz = ver * 4 + 17;
+        const m = Array.from({ length: sz }, () => Array(sz).fill(0));
+        const fix = Array.from({ length: sz }, () => Array(sz).fill(false));
+        const put = (r, c, val) => { if (r >= 0 && r < sz && c >= 0 && c < sz) { m[r][c] = val ? 1 : 0; fix[r][c] = true; } };
+        const finder = (r, c) => {
+          for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+            const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const dark = inside && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            put(r + dr, c + dc, dark);
+          }
+        };
+        finder(0, 0); finder(0, sz - 7); finder(sz - 7, 0);
+        for (const r of align) for (const c of align) {
+          if (fix[r][c]) continue;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+            put(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+        for (let i = 8; i < sz - 8; i++) {
+          if (!fix[6][i]) put(6, i, i % 2 === 0);
+          if (!fix[i][6]) put(i, 6, i % 2 === 0);
+        }
+        put(sz - 8, 8, 1);
+        const allB = [];
+        for (const x of cw) for (let b = 7; b >= 0; b--) allB.push((x >> b) & 1);
+        let idx = 0, up = true;
+        for (let right = sz - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < sz; vert++) {
+            const r = up ? (sz - 1 - vert) : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!fix[r][c]) m[r][c] = (idx < allB.length ? allB[idx++] : 0) ^ (((r + c) % 2 === 0) ? 1 : 0);
+            }
+          }
+          up = !up;
+        }
+        const fmt = 0x77c4;
+        for (let i = 0; i <= 5; i++) put(8, i, (fmt >> (14 - i)) & 1);
+        put(8, 7, (fmt >> 8) & 1); put(8, 8, (fmt >> 7) & 1); put(7, 8, (fmt >> 6) & 1);
+        for (let i = 9; i <= 14; i++) put(14 - i, 8, (fmt >> (14 - i)) & 1);
+        for (let i = 0; i <= 7; i++) put(sz - 1 - i, 8, (fmt >> (14 - i)) & 1);
+        for (let i = 8; i <= 14; i++) put(8, sz - 15 + i, (fmt >> (14 - i)) & 1);
+        return m;
+      }
+      return {
+        draw(el, text, px = 84) {
+          const m = build(text), n = m.length, q = 2, tot = n + q * 2;
+          const sc = Math.max(3, Math.floor(px / tot));
+          const c = document.createElement("canvas");
+          c.width = c.height = tot * sc;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.fillStyle = "#0f172a";
+          for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
+            if (m[r][col]) ctx.fillRect((col + q) * sc, (r + q) * sc, sc, sc);
+          }
+          el.innerHTML = ""; el.appendChild(c);
+        }
+      };
+    })();
+
+    const SP_LABELS = ["А", "Б", "В", "Г"];
+    const SP_SQ_CLASSES = ["sq-A", "sq-B", "sq-C", "sq-D"];
+    const SP_BAR_COLORS = ["#ef4444", "#2563eb", "#f59e0b", "#10b981"];
+    const SP_MISSED = -1;
+
+    const SP_QUESTIONS_DEFAULT = [
+      { text: "1. Какое из данных уравнений является квадратным?", options: ["2x − 5 = 0", "3x² − 4x + 1 = 0", "x³ + 2x² − 7 = 0", "5 / x² + 3x − 2 = 0"], correct: 1 },
+      { text: "2. Почему в определении квадратного уравнения ax² + bx + c = 0 обязательно условие a ≠ 0?", options: ["Иначе уравнение не будет иметь корней", "Иначе дискриминант станет отрицательным", "Иначе уравнение превратится в линейное", "Иначе нельзя будет применить теорему Виета"], correct: 2 },
+      { text: "3. Как называется число c в записи квадратного уравнения ax² + bx + c = 0?", options: ["Старший коэффициент", "Второй коэффициент", "Дискриминант", "Свободный член"], correct: 3 },
+      { text: "4. Какое квадратное уравнение называется приведённым?", options: ["У которого старший коэффициент равен 1 (a = 1)", "У которого свободный член равен 0 (c = 0)", "У которого все коэффициенты положительные", "У которого дискриминант равен 1 (D = 1)"], correct: 0 },
+      { text: "5. Какое из перечисленных уравнений является неполным квадратным?", options: ["x² − 5x + 6 = 0", "−2x² + 3x − 1 = 0", "4x² − 9 = 0", "x² + x + 1 = 0"], correct: 2 },
+      { text: "6. Сколько корней имеет неполное квадратное уравнение вида ax² = 0 (при a ≠ 0)?", options: ["Ни одного корня", "Один корень (x = 0)", "Два противоположных корня", "Бесконечно много корней"], correct: 1 },
+      { text: "7. По какой формуле вычисляется дискриминант квадратного уравнения ax² + bx + c = 0?", options: ["D = b² + 4ac", "D = b − 4ac", "D = b² − 2ac", "D = b² − 4ac"], correct: 3 },
+      { text: "8. Сколько действительных корней имеет квадратное уравнение, если его дискриминант меньше нуля (D < 0)?", options: ["Один корень", "Два различных корня", "Ни одного действительного корня", "Два равных корня"], correct: 2 },
+      { text: "9. Укажите верную формулу нахождения корней квадратного уравнения при D > 0:", options: ["x₁,₂ = (−b ± √D) / (2a)", "x₁,₂ = (b ± √D) / (2a)", "x₁,₂ = (−b ± D) / (2a)", "x₁,₂ = (−b ± √D) / a"], correct: 0 },
+      { text: "10. Чему равна сумма и произведение корней приведённого квадратного уравнения x² + px + q = 0 по теореме Виета (при D ≥ 0)?", options: ["x₁ + x₂ = p,   x₁ · x₂ = q", "x₁ + x₂ = −p,   x₁ · x₂ = q", "x₁ + x₂ = q,   x₁ · x₂ = −p", "x₁ + x₂ = −p,   x₁ · x₂ = −q"], correct: 1 }
+    ];
+
+    let sp = {
+      room: localStorage.getItem("sp8_room") || "2883",
+      baseUrl: localStorage.getItem("sp8_url") || "",
+      students: [],
+      questions: JSON.parse(localStorage.getItem("sp8_questions") || "null") || SP_QUESTIONS_DEFAULT,
+      qIdx: 0,
+      revealed: false,
+      answers: JSON.parse(localStorage.getItem("sp8_answers") || "{}"),
+      online: {},
+      sec: 12,
+      running: false,
+      timerId: null,
+      localApi: false,
+      subTab: "panel"
+    };
+    localStorage.setItem("sp8_room", sp.room);
+
+    function spSyncStudentsFromRoulette(showNotify) {
+      const cls = getCurrentClass();
+      if (!cls) return;
+      sp.students = cls.students.map(function (st, idx) {
+        return { num: idx + 1, name: st.name, id: st.id };
+      });
+      const badge = document.getElementById("spLinkedClassName");
+      if (badge) badge.textContent = cls.name + " (" + sp.students.length + " уч.)";
+      spFillSelect();
+      spRenderMatrix();
+      spRenderTable();
+      if (showNotify) showToast("🔄 Список экспресс-теста синхронизирован с «" + cls.name + "»");
+    }
+
+    function spGradeByPct(p) {
+      return p >= 90 ? 5 : p >= 70 ? 4 : p >= 50 ? 3 : 2;
+    }
+
+    function syncExpressGradesToJournal(showToastMsg) {
+      const cls = getCurrentClass();
+      if (!cls || !sp.students.length) return;
+      const nq = sp.questions.length || 1;
+      let syncedCount = 0;
+
+      sp.students.forEach(function (spSt, idx) {
+        const rouletteSt = cls.students[idx];
+        if (!rouletteSt) return;
+        let hasAnyAnswer = false;
+        let ok = 0;
+        sp.questions.forEach(function (q, qi) {
+          const a = (sp.answers[qi] || {})[spSt.num];
+          if (a !== undefined) hasAnyAnswer = true;
+          if (a !== undefined && a !== SP_MISSED && a === q.correct) ok++;
+        });
+        if (hasAnyAnswer) {
+          const pct = Math.round((ok / nq) * 100);
+          const gradeVal = spGradeByPct(pct);
+          addGradeToStudent(rouletteSt.id, gradeVal, "Экспресс-тест", true);
+          syncedCount++;
+        }
+      });
+
+      if (showToastMsg) {
+        if (syncedCount > 0) {
+          showToast("⚡ В общий журнал перенесено оценок за Экспресс-тест: " + syncedCount);
+        } else {
+          showToast("ℹ️ Пока нет ответов в Экспресс-тесте для переноса в журнал");
+        }
+      }
+    }
+
+    const spBc = ("BroadcastChannel" in window) ? new BroadcastChannel("sp8_light_room") : null;
+    let spWs = null, spWsOk = false;
+    const spSid = "u_" + Math.random().toString(36).slice(2, 9);
+
+    function spSetSyncIndicator(ok, text) {
+      const dot = document.getElementById("spTopDot");
+      const lbl = document.getElementById("spTopSyncLabel");
+      if (dot) dot.style.background = ok ? "#10b981" : "#fbbf24";
+      if (lbl) lbl.textContent = text;
+    }
+
+    async function spInitApi() {
+      if (window.location.protocol === "file:") return false;
+      try {
+        const r = await fetch("/api/state", { cache: "no-store" });
+        if (r.ok) {
+          sp.localApi = true;
+          spSetSyncIndicator(true, "Wi-Fi синхронизация активна");
+          setInterval(spPollApi, 800);
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function spPollApi() {
+      if (!sp.localApi) return;
+      try {
+        const r = await fetch("/api/state", { cache: "no-store" });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (sp.subTab === "panel") {
+          if (d.online) Object.keys(d.online).forEach(k => { sp.online[Number(k)] = 1; });
+          if (d.answers) {
+            Object.keys(d.answers).forEach(qi => {
+              if (!sp.answers[qi]) sp.answers[qi] = {};
+              Object.keys(d.answers[qi]).forEach(numKey => {
+                if (sp.answers[qi][numKey] === undefined) sp.answers[qi][numKey] = d.answers[qi][numKey];
+              });
+            });
+            localStorage.setItem("sp8_answers", JSON.stringify(sp.answers));
+          }
+          spRenderMatrix(); spRenderTable();
+        } else if (sp.subTab === "phone") {
+          const prevQ = sp.qIdx, prevRev = sp.revealed;
+          sp.qIdx = d.currentQ ?? sp.qIdx;
+          sp.revealed = Boolean(d.revealed);
+          if (typeof d.sec === "number") sp.sec = d.sec;
+          if (d.answers) sp.answers = d.answers;
+          spDrawPhoneTimer();
+          if (prevQ !== sp.qIdx || prevRev !== sp.revealed) spRenderPhone();
+        }
+      } catch (e) {}
+    }
+
+    function spPostApi(path, body) {
+      if (!sp.localApi) return;
+      fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => {});
+    }
+
+    function spConnectWs() {
+      if (sp.localApi) return;
+      spSetSyncIndicator(false, "Локальный режим");
+      try {
+        if (spWs) try { spWs.close(); } catch (e) {}
+        spWs = new WebSocket("wss://broker.emqx.io:8084/mqtt", "mqtt");
+        spWs.binaryType = "arraybuffer";
+        spWs.onopen = () => {
+          const idB = new TextEncoder().encode(spSid);
+          const vh = [0x00, 0x04, 0x4D, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x3C];
+          const pl = [idB.length >> 8, idB.length & 0xFF, ...idB];
+          spWs.send(new Uint8Array([0x10, vh.length + pl.length, ...vh, ...pl]));
+        };
+        spWs.onmessage = (ev) => {
+          const data = new Uint8Array(ev.data);
+          const tp = data[0] >> 4;
+          if (tp === 2) {
+            spWsOk = true;
+            spSetSyncIndicator(true, "Wi-Fi синхронизация активна");
+            const tb = new TextEncoder().encode("sp8_room_" + sp.room);
+            spWs.send(new Uint8Array([0x82, 4 + tb.length + 1, 0x00, 0x01, tb.length >> 8, tb.length & 0xFF, ...tb, 0x00]));
+            if (sp.subTab === "panel") spPushState();
+          } else if (tp === 3) {
+            let p = 1, b = 0;
+            do { b = data[p++]; } while ((b & 128) !== 0);
+            const tl = (data[p] << 8) | data[p + 1]; p += 2 + tl;
+            if ((data[0] & 0x06) > 0) p += 2;
+            try {
+              const msg = JSON.parse(new TextDecoder().decode(data.slice(p)));
+              if (msg.sid !== spSid && msg.room === sp.room) spOnMsg(msg);
+            } catch (e) {}
+          }
+        };
+        spWs.onclose = () => { spWsOk = false; if (!sp.localApi) spSetSyncIndicator(false, "Локальный режим"); };
+      } catch (e) {}
+    }
+
+    function spSendMsg(obj) {
+      obj.sid = spSid; obj.room = sp.room;
+      if (spBc) spBc.postMessage(obj);
+      localStorage.setItem("sp8_msg", JSON.stringify({ t: Date.now(), obj }));
+      if (spWs && spWs.readyState === WebSocket.OPEN && spWsOk) {
+        const tb = new TextEncoder().encode("sp8_room_" + sp.room);
+        const pb = new TextEncoder().encode(JSON.stringify(obj));
+        const rem = 2 + tb.length + pb.length;
+        const hdr = [0x30]; let x = rem;
+        do { let d = x % 128; x = Math.floor(x / 128); if (x > 0) d |= 0x80; hdr.push(d); } while (x > 0);
+        spWs.send(new Uint8Array([...hdr, tb.length >> 8, tb.length & 0xFF, ...tb, ...pb]));
+      }
+    }
+
+    if (spBc) spBc.onmessage = (e) => { if (e.data && e.data.sid !== spSid && e.data.room === sp.room) spOnMsg(e.data); };
+    window.addEventListener("storage", (e) => {
+      if (e.key === "sp8_msg" && e.newValue) {
+        try { const p = JSON.parse(e.newValue); if (p.obj && p.obj.sid !== spSid && p.obj.room === sp.room) spOnMsg(p.obj); } catch (err) {}
+      }
+    });
+
+    function spPushState() {
+      spPostApi("/api/panel", { currentQ: sp.qIdx, revealed: sp.revealed, sec: sp.sec, answers: sp.answers });
+      spSendMsg({
+        type: "STATE",
+        currentQ: sp.qIdx,
+        revealed: sp.revealed,
+        sec: sp.sec,
+        answers: sp.answers,
+        students: sp.students,
+        question: sp.questions[sp.qIdx]
+      });
+    }
+
+    function spOnMsg(msg) {
+      if (msg.type === "JOIN") {
+        sp.online[msg.num] = 1; spRenderMatrix(); if (sp.subTab === "panel") spPushState();
+      } else if (msg.type === "ANS") {
+        sp.online[msg.num] = 1;
+        if (!sp.revealed) {
+          if (!sp.answers[msg.qIdx]) sp.answers[msg.qIdx] = {};
+          if (sp.answers[msg.qIdx][msg.num] === undefined) {
+            sp.answers[msg.qIdx][msg.num] = msg.opt;
+            localStorage.setItem("sp8_answers", JSON.stringify(sp.answers));
+            spRenderMatrix(); spRenderTable();
+          }
+        }
+      } else if (msg.type === "STATE") {
+        if (msg.question) sp.questions[msg.currentQ] = msg.question;
+        if (msg.answers) sp.answers = msg.answers;
+        sp.qIdx = msg.currentQ;
+        sp.revealed = Boolean(msg.revealed);
+        if (typeof msg.sec === "number") sp.sec = msg.sec;
+        spDrawPhoneTimer();
+        spRenderPhone();
+      }
+    }
+
+    function spSetTab(name) {
+      sp.subTab = name;
+      document.querySelectorAll("#panelExpress .sp-view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll("#panelExpress .sp-subbtn").forEach(b => b.classList.toggle("active", b.dataset.sptab === name));
+      document.getElementById("sp-tab-" + name).classList.add("active");
+      if (name === "panel") { spRenderPanel(); spPushState(); }
+      else if (name === "phone") {
+        spRenderPhone();
+        const n = Number(document.getElementById("spPhoneNum").value);
+        if (n) { spPostApi("/api/join", { num: n }); spSendMsg({ type: "JOIN", num: n }); }
+      } else if (name === "classq") { spRenderClassQ(); }
+    }
+
+    function spGetStudentUrl() {
+      const base = sp.baseUrl.trim() || window.location.href.split("?")[0];
+      return `${base}?mode=phone&room=${sp.room}`;
+    }
+
+    function spRefreshBanner() {
+      document.getElementById("spTopRoomText").textContent = sp.room;
+      document.getElementById("spBannerRoomCode").textContent = sp.room;
+      const u = spGetStudentUrl();
+      spQR.draw(document.getElementById("spQrCanvasBox"), u, 84);
+      document.getElementById("spQrUrlText").textContent = u;
+      document.getElementById("spQrLocalWarn").style.display = u.startsWith("file://") ? "block" : "none";
+    }
+
+    function spNewRoomCode() {
+      sp.room = String(Math.floor(1000 + Math.random() * 9000));
+      localStorage.setItem("sp8_room", sp.room);
+      spRefreshBanner(); spConnectWs();
+    }
+    async function spCustomRoomCode() {
+      const v = await openDialog({ title: "Код комнаты", message: "Введите код комнаты (4 цифры):", withInput: true, defaultValue: sp.room });
+      if (v) { sp.room = v; localStorage.setItem("sp8_room", sp.room); spRefreshBanner(); spConnectWs(); }
+    }
+    async function spSetCustomBaseUrl() {
+      const v = await openDialog({ title: "Ссылка / IP", message: "Укажите сетевой адрес (например, http://192.168.5.7:8080/):", withInput: true, defaultValue: sp.baseUrl || "http://192.168.5.7:8080/" });
+      if (v !== null) { sp.baseUrl = v; localStorage.setItem("sp8_url", sp.baseUrl); spRefreshBanner(); }
+    }
+    function spCopyStudentUrl() {
+      const u = spGetStudentUrl();
+      if (navigator.clipboard) navigator.clipboard.writeText(u).catch(() => {});
+      showToast("📋 Ссылка скопирована: " + u);
+    }
+
+    function spMarkUnansweredAsMissed(qIndex) {
+      if (!sp.answers[qIndex]) sp.answers[qIndex] = {};
+      sp.students.forEach(st => {
+        if (sp.answers[qIndex][st.num] === undefined) sp.answers[qIndex][st.num] = SP_MISSED;
+      });
+      localStorage.setItem("sp8_answers", JSON.stringify(sp.answers));
+    }
+
+    function spRenderPanel() {
+      const q = sp.questions[sp.qIdx];
+      document.getElementById("spQIndexPill").textContent = `Вопрос ${sp.qIdx + 1} из ${sp.questions.length}`;
+      document.getElementById("spQuestionTitle").textContent = q.text;
+      const grid = document.getElementById("spOptionsGrid");
+      grid.innerHTML = "";
+      q.options.forEach((txt, i) => {
+        const isC = sp.revealed && i === q.correct;
+        const isD = sp.revealed && i !== q.correct;
+        const div = document.createElement("div");
+        div.className = "opt-tile" + (isC ? " correct" : "") + (isD ? " dimmed" : "");
+        div.innerHTML = `<div class="letter-sq ${SP_SQ_CLASSES[i]}">${SP_LABELS[i]}</div><div>${txt} ${isC ? "✓" : ""}</div>`;
+        grid.appendChild(div);
+      });
+      spRenderMatrix();
+      if (sp.revealed) spRenderVoteBox();
+      else document.getElementById("spVoteResultBox").classList.remove("show");
+    }
+
+    function spRenderMatrix() {
+      const qAns = sp.answers[sp.qIdx] || {};
+      const q = sp.questions[sp.qIdx];
+      const showNow = document.getElementById("spShowLettersNow").checked;
+      const grid = document.getElementById("spRosterGrid");
+      grid.innerHTML = "";
+      let onCnt = 0, ansCnt = 0;
+
+      sp.students.forEach(st => {
+        const a = qAns[st.num];
+        const has = a !== undefined && a !== SP_MISSED;
+        const missed = a === SP_MISSED;
+        const isOn = Boolean(sp.online[st.num]) || has;
+        if (isOn) onCnt++;
+        if (has) ansCnt++;
+
+        let cls = "roster-cell", stTxt = "—";
+        if (sp.revealed) {
+          if (has) { const ok = a === q.correct; cls += ok ? " ok" : " bad"; stTxt = ok ? `✓ ${SP_LABELS[a]}` : `✕ ${SP_LABELS[a]}`; }
+          else { cls += " bad"; stTxt = "✕ Нет ответа"; }
+        } else if (missed) { cls += " bad"; stTxt = "✕ Не ответил"; }
+        else if (has) { cls += " answered"; stTxt = showNow ? `✓ ${SP_LABELS[a]}` : "✓ Ответил"; }
+        else if (isOn) { cls += " online"; stTxt = "● В сети"; }
+
+        const cell = document.createElement("div");
+        cell.className = cls;
+        cell.innerHTML = `<div class="rc-head"><span>№${st.num}</span><span>${stTxt}</span></div><div class="rc-name" title="${st.name}">${st.name}</div>`;
+        grid.appendChild(cell);
+      });
+
+      document.getElementById("spAnsweredCountPill").textContent = `Ответили: ${ansCnt} из ${sp.students.length}`;
+      document.getElementById("spOnlineCountVal").textContent = onCnt;
+    }
+
+    function spRenderVoteBox() {
+      const box = document.getElementById("spVoteResultBox");
+      box.classList.add("show");
+      const q = sp.questions[sp.qIdx];
+      const qAns = sp.answers[sp.qIdx] || {};
+      const cnt = [0, 0, 0, 0], who = [[], [], [], []], missedWho = [];
+      let tot = 0;
+      sp.students.forEach(st => {
+        const a = qAns[st.num];
+        if (a !== undefined && a !== SP_MISSED) { cnt[a]++; who[a].push(`№${st.num} ${st.name}`); tot++; }
+        else { missedWho.push(`№${st.num} ${st.name}`); }
+      });
+      const okCnt = cnt[q.correct];
+      const pctOk = sp.students.length ? Math.round((okCnt / sp.students.length) * 100) : 0;
+      document.getElementById("spVoteSummaryText").textContent = `Верно: ${SP_LABELS[q.correct]} • Верно ответили: ${okCnt} из ${sp.students.length} (${pctOk}%)`;
+
+      const bars = document.getElementById("spBarsRow");
+      bars.innerHTML = "";
+      cnt.forEach((c, i) => {
+        const pct = tot ? Math.round((c / tot) * 100) : 0;
+        const h = tot ? Math.max(8, pct) : 8;
+        const item = document.createElement("div");
+        item.className = "bar-item";
+        item.innerHTML = `<div style="font-size:0.76rem; font-weight:800;">${c} (${pct}%)</div><div class="bar-col" style="height:${h}%; background:${SP_BAR_COLORS[i]};">${SP_LABELS[i]}</div>`;
+        bars.appendChild(item);
+      });
+
+      const missedTxt = missedWho.length ? ` &nbsp;|&nbsp; <b style="color:#fda4af;">Не ответили (неверно):</b> ${missedWho.join(", ")}` : "";
+      document.getElementById("spVotersListBox").innerHTML = SP_LABELS.map((l, i) =>
+        `<b>${l}${i === q.correct ? " (верный)" : ""}:</b> ${who[i].length ? who[i].join(", ") : "—"}`
+      ).join(" &nbsp;|&nbsp; ") + missedTxt;
+    }
+
+    function spPrevQ() {
+      if (sp.qIdx > 0) {
+        sp.qIdx--;
+        sp.revealed = false;
+        sp.sec = Number(document.getElementById("spTimerSelect").value);
+        spDrawTimer();
+        spRenderPanel();
+        spPushState();
+      }
+    }
+
+    function spNextQ(fromAutoSlide) {
+      spMarkUnansweredAsMissed(sp.qIdx);
+      if (sp.qIdx < sp.questions.length - 1) {
+        sp.qIdx++;
+        sp.revealed = false;
+        sp.sec = Number(document.getElementById("spTimerSelect").value);
+        spDrawTimer();
+        spRenderPanel();
+        spRenderTable();
+        spPushState();
+      } else {
+        spStopTimer();
+        sp.revealed = true;
+        spRenderPanel();
+        spRenderTable();
+        spPushState();
+        syncExpressGradesToJournal(false);
+        if (!fromAutoSlide) {
+          showToast("🎉 Экспресс-тест завершён! Итоговые оценки перенесены в «Журнал оценок».");
+        }
+      }
+    }
+
+    function spRevealVote() {
+      spMarkUnansweredAsMissed(sp.qIdx);
+      sp.revealed = true;
+      spRenderPanel();
+      spRenderTable();
+      spPushState();
+    }
+
+    function spReopenVote() {
+      if (sp.answers[sp.qIdx]) {
+        Object.keys(sp.answers[sp.qIdx]).forEach(k => {
+          if (sp.answers[sp.qIdx][k] === SP_MISSED) delete sp.answers[sp.qIdx][k];
+        });
+      }
+      sp.revealed = false;
+      spRenderPanel();
+      spRenderTable();
+      spPushState();
+    }
+
+    function spSimAnswers() {
+      if (!sp.answers[sp.qIdx]) sp.answers[sp.qIdx] = {};
+      const c = sp.questions[sp.qIdx].correct;
+      sp.students.forEach(st => {
+        sp.online[st.num] = 1;
+        sp.answers[sp.qIdx][st.num] = Math.random() < 0.7 ? c : Math.floor(Math.random() * 4);
+      });
+      localStorage.setItem("sp8_answers", JSON.stringify(sp.answers));
+      spRenderPanel(); spRenderTable(); spPushState();
+    }
+
+    function spResetTimer() {
+      spStopTimer();
+      sp.sec = Number(document.getElementById("spTimerSelect").value);
+      spDrawTimer();
+      spPushState();
+    }
+
+    function spFormatSec(secVal, unlimited) {
+      if (unlimited) return "∞";
+      return String(Math.floor(secVal / 60)).padStart(2, "0") + ":" + String(secVal % 60).padStart(2, "0");
+    }
+
+    function spDrawTimer() {
+      const el = document.getElementById("spTimerText");
+      const fill = document.getElementById("spQTimerFill");
+      const dur = Number(document.getElementById("spTimerSelect").value);
+      const unlimited = dur === 0;
+      if (el) {
+        el.textContent = spFormatSec(sp.sec, unlimited);
+        el.classList.toggle("running", sp.running && sp.sec > 3);
+        el.classList.toggle("urgent", !unlimited && sp.sec > 0 && sp.sec <= 3);
+      }
+      if (fill) {
+        const pct = unlimited ? 100 : Math.max(0, Math.min(100, (sp.sec / dur) * 100));
+        fill.style.width = pct + "%";
+        fill.classList.toggle("urgent", !unlimited && sp.sec > 0 && sp.sec <= 3);
+      }
+      spDrawPhoneTimer();
+    }
+
+    function spDrawPhoneTimer() {
+      const pel = document.getElementById("spPhoneTimerVal");
+      if (!pel) return;
+      const unlimited = Number(document.getElementById("spTimerSelect").value) === 0;
+      pel.textContent = spFormatSec(sp.sec, unlimited);
+      pel.classList.toggle("urgent", !unlimited && sp.sec > 0 && sp.sec <= 3);
+    }
+
+    function spToggleTimer() {
+      if (sp.running) { spStopTimer(); return; }
+      const dur = Number(document.getElementById("spTimerSelect").value);
+      if (dur === 0) { showToast("⚠️ Выберите время на один вопрос (например, 12 сек)."); return; }
+      if (sp.sec <= 0) sp.sec = dur;
+      sp.revealed = false;
+      sp.running = true;
+      document.getElementById("spTimerBtn").textContent = "⏸ Пауза автопоказа";
+      spRenderPanel();
+      spDrawTimer();
+      spPushState();
+
+      sp.timerId = setInterval(() => {
+        if (sp.sec > 1) {
+          sp.sec--;
+          spDrawTimer();
+          spPushState();
+        } else {
+          sp.sec = 0;
+          spDrawTimer();
+          spNextQ(true);
+        }
+      }, 1000);
+    }
+
+    function spStopTimer() {
+      sp.running = false;
+      const btn = document.getElementById("spTimerBtn");
+      if (btn) btn.textContent = "▶ Старт автопоказа";
+      if (sp.timerId) clearInterval(sp.timerId);
+      spDrawTimer();
+    }
+
+    function spFillSelect() {
+      const sel = document.getElementById("spPhoneSelect");
+      if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML = `<option value="">— Выберите из списка —</option>`;
+      sp.students.forEach(s => {
+        const o = document.createElement("option");
+        o.value = s.num; o.textContent = `№${s.num} — ${s.name}`;
+        sel.appendChild(o);
+      });
+      if (cur) sel.value = cur;
+    }
+
+    function spOnPhoneSelect() {
+      document.getElementById("spPhoneNum").value = document.getElementById("spPhoneSelect").value;
+      spOnPhoneChange();
+    }
+
+    function spOnPhoneChange() {
+      const r = document.getElementById("spPhoneRoom").value.trim();
+      if (r && r !== sp.room && r.length >= 4) { sp.room = r; localStorage.setItem("sp8_room", sp.room); spConnectWs(); }
+      const n = Number(document.getElementById("spPhoneNum").value);
+      const sel = document.getElementById("spPhoneSelect");
+      if (sel.value !== String(n)) sel.value = n ? String(n) : "";
+      const st = sp.students.find(s => s.num === n);
+      const box = document.getElementById("spFioBanner"), txt = document.getElementById("spFioText");
+      if (st) {
+        box.classList.remove("empty"); txt.textContent = `№${st.num} — ${st.name}`;
+        localStorage.setItem("sp8_my_num", String(st.num));
+        spPostApi("/api/join", { num: st.num }); spSendMsg({ type: "JOIN", num: st.num });
+      } else {
+        box.classList.add("empty"); txt.textContent = n ? `Номер ${n} не найден` : `Введите номер (1–${sp.students.length})`;
+      }
+      spRenderPhone();
+    }
+
+    function spRenderPhone() {
+      spFillSelect();
+      document.getElementById("spPhoneRoom").value = sp.room;
+      const saved = localStorage.getItem("sp8_my_num");
+      if (saved && !document.getElementById("spPhoneNum").value) document.getElementById("spPhoneNum").value = saved;
+      const n = Number(document.getElementById("spPhoneNum").value);
+      const st = sp.students.find(s => s.num === n);
+      const q = sp.questions[sp.qIdx];
+      if (st) {
+        document.getElementById("spFioBanner").classList.remove("empty");
+        document.getElementById("spFioText").textContent = `№${st.num} — ${st.name}`;
+      }
+      document.getElementById("spPhoneQLabel").textContent = `Вопрос ${sp.qIdx + 1} из ${sp.questions.length}`;
+      document.getElementById("spPhoneQTitle").textContent = q.text;
+      spDrawPhoneTimer();
+
+      const my = st ? (sp.answers[sp.qIdx] || {})[st.num] : undefined;
+      const isLocked = !st || sp.revealed || my === SP_MISSED;
+      const ch = document.getElementById("spPhoneChoices");
+      ch.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "phone-choice-btn" + (my === i ? " picked" : "");
+        b.style.background = SP_BAR_COLORS[i];
+        b.disabled = isLocked;
+        b.innerHTML = `<span class="phone-choice-badge">${SP_LABELS[i]}</span><span>${opt}</span>`;
+        b.onclick = () => spSendAns(i);
+        ch.appendChild(b);
+      });
+
+      const msg = document.getElementById("spPhoneStatusMsg");
+      if (!st) { msg.style.color = "#fff"; msg.textContent = "Укажите свой номер по списку"; }
+      else if (my === SP_MISSED) { msg.style.color = "#fda4af"; msg.textContent = "✕ Время вышло — засчитано как неверный ответ"; }
+      else if (sp.revealed) {
+        msg.style.color = my === q.correct ? "#34d399" : "#fda4af";
+        msg.textContent = my === q.correct ? `✓ Верно! (${SP_LABELS[my]})` : `Тест завершён. Правильный ответ: ${SP_LABELS[q.correct]}`;
+      } else if (my !== undefined) {
+        msg.style.color = "#34d399";
+        msg.textContent = `✓ Ответ «${SP_LABELS[my]}» принят. Ожидайте следующий вопрос.`;
+      } else { msg.textContent = ""; }
+    }
+
+    function spSendAns(opt) {
+      const n = Number(document.getElementById("spPhoneNum").value);
+      const st = sp.students.find(s => s.num === n);
+      if (!st || sp.revealed) return;
+      if (!sp.answers[sp.qIdx]) sp.answers[sp.qIdx] = {};
+      if (sp.answers[sp.qIdx][st.num] === SP_MISSED) return;
+      sp.answers[sp.qIdx][st.num] = opt;
+      localStorage.setItem("sp8_answers", JSON.stringify(sp.answers));
+      spPostApi("/api/answer", { num: st.num, qIndex: sp.qIdx, option: opt });
+      spSendMsg({ type: "ANS", num: st.num, qIdx: sp.qIdx, opt });
+      spRenderPhone(); spRenderMatrix(); spRenderTable();
+    }
+
+    function spRenderClassQ() {
+      document.getElementById("spClassTextarea").value = sp.students.map(s => `${s.num}. ${s.name}`).join("\n");
+      const box = document.getElementById("spQEditorBox");
+      box.innerHTML = "";
+      sp.questions.forEach((q, i) => {
+        const d = document.createElement("div");
+        d.style.cssText = "background:rgba(7,19,48,0.75); border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:10px;";
+        d.innerHTML = `
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.85rem; font-weight:800;">
+            <span>Вопрос ${i + 1}</span>
+            <select class="sp-qe-c" data-i="${i}" style="width:auto; padding:3px 8px; font-size:0.8rem;">
+              ${SP_LABELS.map((l, idx) => `<option value="${idx}" ${q.correct === idx ? "selected" : ""}>Ответ: ${l}</option>`).join("")}
+            </select>
+          </div>
+          <input type="text" class="sp-qe-t" data-i="${i}" value="${q.text.replace(/"/g, "&quot;")}" style="margin-bottom:6px; font-size:0.88rem; padding:7px 10px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+            ${q.options.map((o, oi) => `<input type="text" class="sp-qe-o" data-i="${i}" data-oi="${oi}" value="${o.replace(/"/g, "&quot;")}" style="font-size:0.82rem; padding:6px 8px;">`).join("")}
+          </div>
+        `;
+        box.appendChild(d);
+      });
+      spRenderTable();
+    }
+
+    function spSaveClass() {
+      const cls = getCurrentClass();
+      if (!cls) return;
+      const lines = document.getElementById("spClassTextarea").value.split("\n").map(x => x.trim()).filter(Boolean);
+      const nextStudents = [];
+      lines.forEach((l, i) => {
+        const m = l.match(/^(\d+)[\.\)\-\s]+(.+)$/);
+        const cleanName = m ? m[2].trim() : l;
+        const existing = cls.students[i];
+        nextStudents.push({
+          id: existing ? existing.id : ("st_" + Date.now() + "_" + i),
+          name: cleanName,
+          photo: existing ? existing.photo : createSvgAvatar(cleanName, i),
+          present: existing ? existing.present : true,
+          called: existing ? existing.called : false,
+          grades: existing ? existing.grades : [],
+          colorIndex: i
+        });
+      });
+      if (nextStudents.length) {
+        cls.students = nextStudents;
+        saveToStorage();
+        renderAll();
+        spPushState();
+        showToast("💾 Список класса обновлён и синхронизирован!");
+      }
+    }
+
+    function spSaveQuestions() {
+      const ts = document.querySelectorAll(".sp-qe-t"), cs = document.querySelectorAll(".sp-qe-c"), os = document.querySelectorAll(".sp-qe-o");
+      const next = [];
+      ts.forEach((t, i) => {
+        const opts = ["", "", "", ""];
+        os.forEach(o => { if (Number(o.dataset.i) === i) opts[Number(o.dataset.oi)] = o.value.trim(); });
+        next.push({ text: t.value.trim(), options: opts, correct: Number(cs[i].value) });
+      });
+      sp.questions = next; sp.qIdx = 0;
+      localStorage.setItem("sp8_questions", JSON.stringify(sp.questions));
+      spRenderPanel(); spPushState(); showToast("💾 Вопросы экспресс-теста обновлены.");
+    }
+
+    function spResetQuestions() {
+      sp.questions = SP_QUESTIONS_DEFAULT; sp.qIdx = 0;
+      localStorage.setItem("sp8_questions", JSON.stringify(sp.questions));
+      spRenderClassQ(); spRenderPanel();
+    }
+
+    function spRenderTable() {
+      const cg = document.getElementById("spTblColgroup");
+      const hr = document.getElementById("spTblHead");
+      const tb = document.getElementById("spTblBody");
+      if (!cg || !hr || !tb) return;
+      const nq = sp.questions.length;
+
+      cg.innerHTML = `<col style="width:34px;"><col style="width:170px;">` +
+        sp.questions.map(() => `<col style="width:44px;">`).join("") +
+        `<col style="width:54px;"><col style="width:48px;"><col style="width:52px;">`;
+
+      hr.innerHTML = `<th>№</th><th class="col-fio">ФИО</th>` +
+        sp.questions.map((q, i) => `<th title="Вопрос ${i + 1} (верный: ${SP_LABELS[q.correct]})">В${i + 1}</th>`).join("") +
+        `<th>Балл</th><th>%</th><th>Оц.</th>`;
+
+      tb.innerHTML = "";
+      sp.students.forEach(s => {
+        let ok = 0, cells = "";
+        sp.questions.forEach((q, qi) => {
+          const a = (sp.answers[qi] || {})[s.num];
+          if (a === undefined) cells += `<td style="color:#94a3b8;">—</td>`;
+          else if (a === SP_MISSED) cells += `<td style="color:#fda4af; font-weight:700;">✕</td>`;
+          else if (a === q.correct) { ok++; cells += `<td style="color:#34d399; font-weight:700;">${SP_LABELS[a]}✓</td>`; }
+          else cells += `<td style="color:#fda4af;">${SP_LABELS[a]}✕</td>`;
+        });
+        const pct = Math.round((ok / nq) * 100);
+        tb.innerHTML += `<tr><td><b>${s.num}</b></td><td class="col-fio" title="${s.name}">${s.name}</td>${cells}<td><b>${ok}/${nq}</b></td><td>${pct}%</td><td><b>${spGradeByPct(pct)}</b></td></tr>`;
+      });
+    }
+
+    function spDownloadCSV() {
+      const nq = sp.questions.length;
+      let csv = "\uFEFF№;ФИО ученика;" + sp.questions.map((_, i) => `В${i + 1}`).join(";") + ";Верно;Процент;Оценка\n";
+      sp.students.forEach(s => {
+        let ok = 0;
+        const row = sp.questions.map((q, qi) => {
+          const a = (sp.answers[qi] || {})[s.num];
+          if (a === undefined || a === SP_MISSED) return "Нет ответа";
+          if (a === q.correct) ok++;
+          return SP_LABELS[a];
+        });
+        const pct = Math.round((ok / nq) * 100);
+        csv += `${s.num};${s.name};${row.join(";")};${ok}/${nq};${pct}%;${spGradeByPct(pct)}\n`;
+      });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "Express_Test_8_klass.csv";
+      a.click();
+    }
+
+    async function spRestartTest() {
+      const ok = await openDialog({ title: "Начать тест заново", message: "Очистить все ответы текущего экспресс-теста?" });
+      if (!ok) return;
+      spStopTimer();
+      sp.answers = {};
+      sp.revealed = false;
+      sp.qIdx = 0;
+      sp.sec = Number(document.getElementById("spTimerSelect").value);
+      localStorage.removeItem("sp8_answers");
+      spDrawTimer();
+      spRenderPanel();
+      spRenderTable();
+      spPostApi("/api/panel", { currentQ: 0, revealed: false, sec: sp.sec, answers: {}, reset: true });
+      spPushState();
+    }
+
+    function spClearAnswers() { spRestartTest(); }
+
+    /* ========================================================================
+       4. ПРИВЯЗКА СОБЫТИЙ ИНТЕРФЕЙСА И ИНИЦИАЛИЗАЦИЯ
+       ======================================================================== */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.getElementById("navTabPlay").classList.toggle("active", tabName === "play");
+      document.getElementById("navTabGroups").classList.toggle("active", tabName === "groups");
+      document.getElementById("navTabPairs").classList.toggle("active", tabName === "pairs");
+      document.getElementById("navTabManage").classList.toggle("active", tabName === "manage");
+      document.getElementById("navTabGrades").classList.toggle("active", tabName === "grades");
+      document.getElementById("navTabExpress").classList.toggle("active", tabName === "express");
+
+      document.getElementById("panelPlay").classList.toggle("active", tabName === "play");
+      document.getElementById("panelGroups").classList.toggle("active", tabName === "groups");
+      document.getElementById("panelPairs").classList.toggle("active", tabName === "pairs");
+      document.getElementById("panelManage").classList.toggle("active", tabName === "manage");
+      document.getElementById("panelGrades").classList.toggle("active", tabName === "grades");
+      document.getElementById("panelExpress").classList.toggle("active", tabName === "express");
+
+      if (tabName === "grades") renderGradesJournal();
+      if (tabName === "express") { spSyncStudentsFromRoulette(false); spRefreshBanner(); spRenderPanel(); }
+    }
+
+    function bindEvents() {
+      document.getElementById("navTabPlay").addEventListener("click", function () { switchTab("play"); });
+      document.getElementById("navTabGroups").addEventListener("click", function () { switchTab("groups"); });
+      document.getElementById("navTabPairs").addEventListener("click", function () { switchTab("pairs"); });
+      document.getElementById("navTabManage").addEventListener("click", function () { switchTab("manage"); });
+      document.getElementById("navTabGrades").addEventListener("click", function () { switchTab("grades"); });
+      document.getElementById("navTabExpress").addEventListener("click", function () { switchTab("express"); });
+
+      document.getElementById("btnTimerToggleCollapse").addEventListener("click", function () {
+        state.timerCollapsed = !state.timerCollapsed; saveToStorage(); renderTimerView();
+      });
+      function toggleMainTimer() {
+        if (state.timerRunning) {
+          clearInterval(timerIntervalId); timerIntervalId = null; state.timerRunning = false; renderTimerView();
+        } else {
+          if (state.timerRemainingSec <= 0) state.timerRemainingSec = state.timerDurationSec;
+          state.timerRunning = true; renderTimerView();
+          timerIntervalId = setInterval(function () {
+            if (state.timerRemainingSec > 1) {
+              state.timerRemainingSec--;
+              if (state.timerRemainingSec <= 5) playTimerBeepSound(false);
+              renderTimerView();
+            } else {
+              state.timerRemainingSec = 0; clearInterval(timerIntervalId); timerIntervalId = null;
+              state.timerRunning = false; renderTimerView(); playTimerBeepSound(true);
+              showToast("⏰ Время на решение примера вышло!");
+            }
+          }, 1000);
+        }
+      }
+      document.getElementById("btnTimerQuickStart").addEventListener("click", toggleMainTimer);
+      document.getElementById("btnTimerStart").addEventListener("click", toggleMainTimer);
+      document.getElementById("btnTimerPause").addEventListener("click", toggleMainTimer);
+      document.getElementById("btnTimerReset").addEventListener("click", function () { setTimerDuration(state.timerDurationSec); });
+      document.getElementById("btnTimerAdd30").addEventListener("click", function () {
+        state.timerRemainingSec = Math.min(5999, state.timerRemainingSec + 30);
+        state.timerDurationSec = Math.max(state.timerDurationSec, state.timerRemainingSec);
+        renderTimerView();
+      });
+      document.getElementById("timerPresetsRow").addEventListener("click", function (e) {
+        const btn = e.target.closest(".btn-preset");
+        if (btn) setTimerDuration(Number(btn.getAttribute("data-seconds")));
+      });
+      document.getElementById("btnApplyCustomTimer").addEventListener("click", function () {
+        const mins = Math.max(0, Number(document.getElementById("inputTimerMin").value) || 0);
+        const secs = Math.max(0, Number(document.getElementById("inputTimerSec").value) || 0);
+        setTimerDuration(mins * 60 + secs);
+      });
+      document.getElementById("chkTimerSound").addEventListener("change", function (e) {
+        state.timerSoundEnabled = e.target.checked; saveToStorage();
+      });
+
+      document.getElementById("teacherAvatarTrigger").addEventListener("click", function () { document.getElementById("inputTeacherPhoto").click(); });
+      document.getElementById("btnUploadTeacherPhoto").addEventListener("click", function () { document.getElementById("inputTeacherPhoto").click(); });
+      document.getElementById("inputTeacherPhoto").addEventListener("change", async function (e) {
+        if (e.target.files && e.target.files[0]) {
+          state.teacherPhoto = await compressImageFile(e.target.files[0]);
+          saveToStorage(); renderAll(); showToast("📸 Фото учителя обновлено!");
+        }
+      });
+      document.getElementById("teacherNameTrigger").addEventListener("click", async function () {
+        const newName = await openDialog({ title: "ФИО учителя", message: "Введите ФИО учителя математики:", withInput: true, defaultValue: state.teacherName });
+        if (newName) { state.teacherName = newName; saveToStorage(); renderAll(); }
+      });
+
+      document.getElementById("classSelector").addEventListener("change", function (e) {
+        state.currentClassId = e.target.value; state.generatedGroups = []; state.generatedPairs = []; saveToStorage(); renderAll();
+      });
+      document.getElementById("btnAddClass").addEventListener("click", async function () {
+        const name = await openDialog({ title: "Новый класс", message: "Введите название класса:", withInput: true, defaultValue: "8 «Б» класс" });
+        if (name) {
+          const id = "cls_" + Date.now();
+          state.classes.push({ id: id, name: name, students: [] });
+          state.currentClassId = id; saveToStorage(); renderAll(); switchTab("manage");
+        }
+      });
+      document.getElementById("btnRemoveClass").addEventListener("click", async function () {
+        if (state.classes.length <= 1) return;
+        const ok = await openDialog({ title: "Удаление класса", message: "Удалить текущий класс?" });
+        if (ok) {
+          state.classes = state.classes.filter(function (c) { return c.id !== state.currentClassId; });
+          state.currentClassId = state.classes[0].id; saveToStorage(); renderAll();
+        }
+      });
+
+      document.getElementById("btnModeDrum").addEventListener("click", function () { state.animMode = "drum"; saveToStorage(); renderPlayControls(); });
+      document.getElementById("btnModeCount").addEventListener("click", function () { state.animMode = "count"; saveToStorage(); renderPlayControls(); });
+      document.getElementById("chkNoRepeat").addEventListener("change", function (e) { state.noRepeat = e.target.checked; saveToStorage(); renderPlayControls(); renderArenaView(); });
+      document.getElementById("chkSound").addEventListener("change", function (e) { state.soundEnabled = e.target.checked; saveToStorage(); });
+      document.getElementById("btnResetRound").addEventListener("click", function () {
+        const cls = getCurrentClass();
+        if (cls) { cls.students.forEach(function (s) { s.called = false; }); saveToStorage(); renderPlayControls(); renderArenaView(); showToast("🔄 Раунд сброшен!"); }
+      });
+      document.getElementById("btnLaunchSpin").addEventListener("click", startSelectionSpin);
+
+      document.getElementById("winnerGradeButtons").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-award-grade]");
+        if (btn && state.lastWinnerId) {
+          addGradeToStudent(state.lastWinnerId, btn.getAttribute("data-award-grade"), "Ответ у доски", false);
+          document.getElementById("winnerModal").classList.remove("open");
+        }
+      });
+      document.getElementById("btnWinnerContinue").addEventListener("click", function () { document.getElementById("winnerModal").classList.remove("open"); });
+      document.getElementById("btnWinnerSpinAgain").addEventListener("click", function () { document.getElementById("winnerModal").classList.remove("open"); startSelectionSpin(); });
+
+      // Группы
+      function setGroupCount(n) { state.groupCount = Math.max(2, Math.min(12, n)); saveToStorage(); renderGroupsView(false); }
+      document.getElementById("btnGroupMinus").addEventListener("click", function () { setGroupCount(state.groupCount - 1); });
+      document.getElementById("btnGroupPlus").addEventListener("click", function () { setGroupCount(state.groupCount + 1); });
+      document.getElementById("quickGroupPills").addEventListener("click", function (e) {
+        const btn = e.target.closest(".quick-g-btn");
+        if (btn) setGroupCount(Number(btn.getAttribute("data-gcount")));
+      });
+      document.getElementById("chkGroupsOnlyPresent").addEventListener("change", function (e) { state.groupsOnlyPresent = e.target.checked; saveToStorage(); });
+      function generateGroups() {
+        const cls = getCurrentClass();
+        if (!cls) return;
+        const pool = state.groupsOnlyPresent ? cls.students.filter(function (s) { return s.present; }) : cls.students.slice();
+        if (!pool.length) { showToast("⚠️ Нет учеников для деления!"); return; }
+        const shuffled = shuffleArrayFisherYates(pool);
+        const k = Math.min(state.groupCount, shuffled.length);
+        const groups = [];
+        for (let i = 0; i < k; i++) {
+          groups.push({ title: "Группа №" + (i + 1), subtitle: GROUP_MATH_SUBTITLES[i % GROUP_MATH_SUBTITLES.length], color: GROUP_BORDER_COLORS[i % GROUP_BORDER_COLORS.length], members: [] });
+        }
+        shuffled.forEach(function (st, idx) { groups[idx % k].members.push(st); });
+        state.generatedGroups = groups;
+        renderGroupsView(false);
+        playFanfareSound();
+      }
+      document.getElementById("btnSplitGroups").addEventListener("click", generateGroups);
+      document.getElementById("btnReshuffleGroups").addEventListener("click", generateGroups);
+      document.getElementById("groupsBoardContainer").addEventListener("change", function (e) {
+        const sel = e.target.closest(".group-move-select");
+        if (!sel) return;
+        const fromIdx = Number(sel.getAttribute("data-from-group"));
+        const toIdx = Number(sel.value);
+        const memberId = sel.getAttribute("data-member-id");
+        const mPos = state.generatedGroups[fromIdx].members.findIndex(function (m) { return m.id === memberId; });
+        if (mPos !== -1) {
+          const moved = state.generatedGroups[fromIdx].members.splice(mPos, 1)[0];
+          state.generatedGroups[toIdx].members.push(moved);
+          renderGroupsView(false);
+        }
+      });
+      document.getElementById("btnCopyGroups").addEventListener("click", function () {
+        const text = state.generatedGroups.map(function (g) { return g.title + ":\n" + g.members.map(function (m, i) { return "  " + (i + 1) + ". " + m.name; }).join("\n"); }).join("\n\n");
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+        showToast("📋 Состав групп скопирован!");
+      });
+
+      // Пары
+      document.getElementById("oddPairModePills").addEventListener("click", function (e) {
+        const btn = e.target.closest(".mode-pill");
+        if (btn) { state.oddPairMode = btn.getAttribute("data-oddmode"); saveToStorage(); renderPairsView(false); }
+      });
+      document.getElementById("chkPairsOnlyPresent").addEventListener("change", function (e) { state.pairsOnlyPresent = e.target.checked; saveToStorage(); });
+      function generatePairs() {
+        const cls = getCurrentClass();
+        if (!cls) return;
+        const pool = state.pairsOnlyPresent ? cls.students.filter(function (s) { return s.present; }) : cls.students.slice();
+        if (pool.length < 2) { showToast("⚠️ Нужно минимум 2 ученика!"); return; }
+        const shuffled = shuffleArrayFisherYates(pool);
+        state.pairReserveStudent = null; state.selectedPairSlot = null;
+        if (shuffled.length % 2 === 1 && state.oddPairMode === "reserve") state.pairReserveStudent = shuffled.pop();
+        const pairs = [];
+        for (let i = 0; i + 1 < shuffled.length; i += 2) {
+          pairs.push({ title: "Пара №" + (pairs.length + 1), role: PAIR_MATH_ROLES[pairs.length % PAIR_MATH_ROLES.length], members: [shuffled[i], shuffled[i + 1]] });
+        }
+        if (shuffled.length % 2 === 1 && pairs.length > 0) pairs[pairs.length - 1].members.push(shuffled[shuffled.length - 1]);
+        state.generatedPairs = pairs;
+        renderPairsView(false);
+        playFanfareSound();
+      }
+      document.getElementById("btnSplitPairs").addEventListener("click", generatePairs);
+      document.getElementById("btnReshufflePairs").addEventListener("click", generatePairs);
+      document.getElementById("pairsBoardContainer").addEventListener("click", function (e) {
+        if (e.target.closest(".mini-g-btn")) return;
+        const slot = e.target.closest(".pair-student-slot");
+        if (!slot) return;
+        const pIdx = Number(slot.getAttribute("data-pair-idx"));
+        const mIdx = Number(slot.getAttribute("data-member-idx"));
+        if (!state.selectedPairSlot) { state.selectedPairSlot = { pairIdx: pIdx, memberIdx: mIdx }; renderPairsView(false); }
+        else {
+          const prev = state.selectedPairSlot;
+          const tmp = state.generatedPairs[prev.pairIdx].members[prev.memberIdx];
+          state.generatedPairs[prev.pairIdx].members[prev.memberIdx] = state.generatedPairs[pIdx].members[mIdx];
+          state.generatedPairs[pIdx].members[mIdx] = tmp;
+          state.selectedPairSlot = null;
+          renderPairsView(false);
+        }
+      });
+      document.getElementById("btnCopyPairs").addEventListener("click", function () {
+        const text = state.generatedPairs.map(function (p) { return p.title + ": " + p.members.map(function (m) { return m.name; }).join(" + "); }).join("\n");
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+        showToast("📋 Список пар скопирован!");
+      });
+
+      // Ученики
+      document.getElementById("btnPickNewPhoto").addEventListener("click", function () { document.getElementById("inputNewPhoto").click(); });
+      document.getElementById("inputNewPhoto").addEventListener("change", async function (e) {
+        if (e.target.files && e.target.files[0]) {
+          state.pendingNewPhotoDataUrl = await compressImageFile(e.target.files[0]);
+          showToast("🖼️ Фото выбрано для нового ученика");
+        }
+      });
+      document.getElementById("formAddSingle").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const cls = getCurrentClass();
+        const name = document.getElementById("inputNewName").value.trim();
+        if (!cls || !name) return;
+        const idx = cls.students.length;
+        cls.students.push({
+          id: "st_" + Date.now(), name: name,
+          photo: state.pendingNewPhotoDataUrl || createSvgAvatar(name, idx),
+          present: true, called: false, grades: [], colorIndex: idx
+        });
+        document.getElementById("inputNewName").value = "";
+        state.pendingNewPhotoDataUrl = null;
+        saveToStorage(); renderAll();
+        showToast("➕ Добавлен ученик: " + name);
+      });
+      document.getElementById("manageCardsGrid").addEventListener("click", async function (e) {
+        const card = e.target.closest(".student-manage-card");
+        if (!card) return;
+        const stId = card.getAttribute("data-student-id");
+        const cls = getCurrentClass();
+        const st = cls.students.find(function (s) { return s.id === stId; });
+        if (!st) return;
+        const actionEl = e.target.closest("[data-action]");
+        if (!actionEl) return;
+        const act = actionEl.getAttribute("data-action");
+        if (act === "toggle-presence") { st.present = !st.present; saveToStorage(); renderAll(); }
+        else if (act === "delete-student") {
+          const ok = await openDialog({ title: "Удаление", message: "Удалить ученика «" + st.name + "»?" });
+          if (ok) { cls.students = cls.students.filter(function (s) { return s.id !== stId; }); saveToStorage(); renderAll(); }
+        } else if (act === "edit-name") {
+          const nn = await openDialog({ title: "Изменить имя", message: "Введите ФИО:", withInput: true, defaultValue: st.name });
+          if (nn) { st.name = nn; saveToStorage(); renderAll(); }
+        } else if (act === "change-photo") {
+          state.studentIdForPhotoReplace = stId;
+          document.getElementById("inputSingleReplacePhoto").click();
+        }
+      });
+      document.getElementById("inputSingleReplacePhoto").addEventListener("change", async function (e) {
+        if (e.target.files && e.target.files[0] && state.studentIdForPhotoReplace) {
+          const cls = getCurrentClass();
+          const st = cls.students.find(function (s) { return s.id === state.studentIdForPhotoReplace; });
+          if (st) { st.photo = await compressImageFile(e.target.files[0]); saveToStorage(); renderAll(); }
+        }
+      });
+      document.getElementById("btnBulkPhotos").addEventListener("click", function () { document.getElementById("inputBulkPhotos").click(); });
+      document.getElementById("inputBulkPhotos").addEventListener("change", async function (e) {
+        const cls = getCurrentClass();
+        if (!cls || !e.target.files || !e.target.files.length) return;
+        let matched = 0;
+        for (let i = 0; i < e.target.files.length; i++) {
+          const file = e.target.files[i];
+          const baseName = file.name.replace(/\.[^/.]+$/, "").toLowerCase();
+          const dataUrl = await compressImageFile(file);
+          const found = cls.students.find(function (s) { return baseName.includes(s.name.split(" ")[0].toLowerCase()); });
+          if (found) { found.photo = dataUrl; matched++; }
+        }
+        saveToStorage(); renderAll(); showToast("📸 Обновлено фото: " + matched);
+      });
+      document.getElementById("btnRestoreDefault8V").addEventListener("click", async function () {
+        const ok = await openDialog({ title: "Сброс класса", message: "Восстановить исходный список 8 «В» (28 учеников)?" });
+        if (ok) {
+          const cls = getCurrentClass();
+          if (cls) {
+            cls.name = "8 «В» класс";
+            cls.students = buildDefault8VClass().students;
+            saveToStorage(); renderAll();
+          }
+        }
+      });
+      document.getElementById("btnExportClass").addEventListener("click", function () {
+        const cls = getCurrentClass();
+        if (!cls) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(cls, null, 2)], { type: "application/json" }));
+        a.download = cls.name.replace(/\s+/g, "_") + ".json";
+        a.click();
+      });
+      document.getElementById("btnImportClass").addEventListener("click", function () { document.getElementById("inputImportClass").click(); });
+      document.getElementById("inputImportClass").addEventListener("change", function (e) {
+        if (!e.target.files || !e.target.files[0]) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed && Array.isArray(parsed.students)) {
+              parsed.id = "cls_imp_" + Date.now();
+              state.classes.push(parsed); state.currentClassId = parsed.id;
+              saveToStorage(); renderAll(); showToast("📂 Класс загружен!");
+            }
+          } catch (err) {}
+        };
+        reader.readAsText(e.target.files[0]);
+      });
+
+      // Журнал
+      document.getElementById("btnSyncExpressToJournalNow").addEventListener("click", function () { syncExpressGradesToJournal(true); });
+      document.getElementById("btnExportGradesCsv").addEventListener("click", function () {
+        const cls = getCurrentClass();
+        if (!cls) return;
+        let csv = "\uFEFF№;Ученик;Оценки;Средний балл;Итоговая оценка\n";
+        cls.students.forEach(function (st, idx) {
+          const stats = calculateStudentGradeStats(st);
+          const gradesStr = st.grades.map(function (g) { return g.value + " (" + g.context + ")"; }).join(", ");
+          csv += (idx + 1) + ";" + st.name + ";" + (gradesStr || "—") + ";" + stats.avgFormatted + ";" + stats.rounded + "\n";
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+        a.download = "Obshchiy_Zhurnal_" + cls.name.replace(/\s+/g, "_") + ".csv";
+        a.click();
+      });
+      document.getElementById("btnClearAllGrades").addEventListener("click", async function () {
+        const ok = await openDialog({ title: "Очистка журнала", message: "Удалить все оценки текущего класса?" });
+        if (ok) {
+          const cls = getCurrentClass();
+          if (cls) { cls.students.forEach(function (s) { s.grades = []; }); saveToStorage(); renderAll(); }
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.code === "Space" && state.activeTab === "play") {
+          const tag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+          if (tag !== "input" && tag !== "textarea" && tag !== "select") {
+            e.preventDefault();
+            if (!document.getElementById("winnerModal").classList.contains("open")) startSelectionSpin();
+          }
+        }
+      });
+    }
+
+    (async function initApp() {
+      loadFromStorage();
+      bindEvents();
+      renderAll();
+
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("room")) { sp.room = p.get("room"); localStorage.setItem("sp8_room", sp.room); }
+      spRefreshBanner();
+      spFillSelect();
+      spDrawTimer();
+      spRenderPanel();
+      spRenderTable();
+
+      const hasLocal = await spInitApi();
+      if (!hasLocal) spConnectWs();
+
+      if (p.get("mode") === "phone") {
+        switchTab("express");
+        spSetTab("phone");
+      }
+    })();
+  </script>
+</body>
+</html>
